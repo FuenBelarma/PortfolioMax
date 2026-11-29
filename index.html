@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio | AI Video Editor and VSL Creative Specialist</title>
+<meta name="description" content="AI UGC, VSL creatives, 3D animated ads and Claude-powered creative workflows for DTC and e-commerce brands.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@600;700;800&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0913; --panel:#15131d; --panel2:#191721; --line:rgba(241,238,251,.09);
+  --text:#f1eefb; --muted:#c8c5d1; --dim:#8a8696;
+  --blue:#b9a3fe; --violet:#9b7bff; --pink:#d9b8ff;
+  --grad:linear-gradient(90deg,#b9a3fe,#b9a3fe);
+  --r:22px; --wrap:1120px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{background:var(--bg);color:var(--text);font:16px/1.6 "Hanken Grotesk",Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(1100px 160px at 78% 22%,rgba(155,123,255,.30),transparent 70%),
+             radial-gradient(500px 90px at 92% 15%,rgba(214,200,255,.22),transparent 70%),
+             radial-gradient(900px 600px at 10% 110%,rgba(155,123,255,.08),transparent 70%);
+  transform:rotate(-14deg) scale(1.3);transform-origin:70% 20%}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+h1,h2,h3,h4{font-family:Archivo,Inter,sans-serif;font-weight:800;line-height:1.05;letter-spacing:-.025em}
+h2{font-size:clamp(32px,4.6vw,50px);font-weight:700;text-wrap:balance}
+h3{font-size:19px;font-weight:600}
+.g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.wrap{width:min(var(--wrap),100% - 40px);margin-inline:auto}
+section{padding:92px 0}
+.eyebrow{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--blue);font-weight:600;margin-bottom:14px}
+.lead{color:var(--muted);font-size:17px;max-width:660px}
+.center{text-align:center}.center .lead{margin-inline:auto}
+.head{margin-bottom:44px}.head h2{margin-bottom:16px}
+.card{background:linear-gradient(180deg,rgb(25,23,33),rgb(16,14,24));border:1px solid var(--line);border-radius:var(--r);padding:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:600;font-size:14px;border:1px solid var(--line);background:rgba(255,255,255,.03);cursor:pointer;color:var(--text);transition:.2s;font-family:inherit}
+.btn:hover{border-color:rgba(185,163,254,.45);transform:translateY(-1px)}
+.btn.primary{background:#f1eefb;color:#0b0913;border-color:transparent;box-shadow:0 10px 30px -12px rgba(155,123,255,.6)}
+.btn.primary:hover{background:#fff}
+.pill{display:inline-block;padding:7px 15px;border:1px solid var(--line);border-radius:999px;font-size:13px;color:#d6d3df;background:rgba(255,255,255,.03)}
+.checks{list-style:none;display:grid;gap:12px}
+.checks li{position:relative;padding-left:28px;color:#d6d3df;font-size:14.5px}
+.checks li::before{content:"";position:absolute;left:4px;top:6px;width:9px;height:5px;border-left:2px solid var(--blue);border-bottom:2px solid var(--blue);transform:rotate(-45deg)}
+
+/* nav */
+header{position:fixed;inset:0 0 auto 0;z-index:50;backdrop-filter:blur(14px);background:rgba(11,9,19,.72);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px;gap:20px}
+.logo{display:flex;align-items:center;gap:10px;font-family:Archivo,Inter,system-ui,sans-serif;font-weight:700;font-size:18px}
+.mark{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:12px;font-weight:700;background:linear-gradient(135deg,#1d1a2b,#2a2240);border:1px solid var(--line);box-shadow:0 0 22px rgba(155,123,255,.45)}
+.mark span{background:linear-gradient(90deg,#d6c8ff,#b9a3fe);-webkit-background-clip:text;background-clip:text;color:transparent}
+.links{display:flex;gap:26px;font-size:14px;color:var(--muted)}
+.links a:hover{color:var(--text)}
+#burger{display:none;background:none;border:1px solid var(--line);color:var(--text);border-radius:10px;width:40px;height:40px;font-size:18px;cursor:pointer}
+
+/* hero */
+.hero{padding:150px 0 80px}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:52px;align-items:center}
+.hero h1{font-size:clamp(38px,5.4vw,62px);font-weight:700;margin:16px 0 22px;text-wrap:balance}
+.hero p{color:var(--muted);font-size:17px;max-width:560px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin:30px 0 26px}
+.ticker{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+.ticker b{color:var(--blue);margin:0 10px;font-weight:400}
+.hero{position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.hero-bg span{position:absolute;width:26%;aspect-ratio:9/14;border-radius:26px;background-size:cover;background-position:center;opacity:.13;filter:blur(3px) saturate(.6);border:1px solid var(--line)}
+.hero-bg span:nth-child(1){left:-6%;top:22%;rotate:-6deg}
+.hero-bg span:nth-child(2){right:-5%;top:12%;rotate:5deg}
+.hero-bg span:nth-child(3){right:18%;bottom:-18%;rotate:-3deg;opacity:.08}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 18%,rgba(11,9,19,.55) 55%,rgba(11,9,19,.35))}
+.pill-eyebrow{display:inline-flex;align-items:center;gap:9px;padding:7px 15px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.03);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#d6d3df;font-weight:600}
+.pill-eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--blue);box-shadow:0 0 10px var(--blue)}
+.claude-card{display:flex;align-items:center;gap:16px;margin-top:26px;max-width:560px;padding:16px 20px;border-radius:18px;border:1px solid rgba(185,163,254,.45);background:linear-gradient(120deg,rgba(40,34,64,.45),rgba(30,26,46,.3));transition:.25s}
+.claude-card:hover{border-color:rgba(155,92,246,.8);box-shadow:0 14px 40px -18px rgba(155,123,255,.8);transform:translateY(-2px)}
+.claude-card .ico{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(11,9,19,.7);border:1px solid var(--line);color:#ece9f7}
+.claude-card b{display:block;font-family:Archivo,Inter,sans-serif;font-size:17px}
+.claude-card small{display:block;color:var(--muted);font-size:13.5px;margin-top:3px;line-height:1.45}
+.claude-card .arr{margin-left:auto;color:var(--blue);font-size:20px;transition:.25s}
+.claude-card:hover .arr{translate:4px 0}
+.btn.outline{border-color:rgba(185,163,254,.55);background:rgba(40,34,64,.35)}
+.collage{perspective:1100px}
+.frame{position:relative;aspect-ratio:4/5;border-radius:28px;border:1px solid rgba(185,163,254,.22);background:radial-gradient(90% 60% at 50% 30%,#1d1a2b,#0b0913 70%);overflow:hidden;transform-style:preserve-3d;transition:transform .25s ease-out;box-shadow:0 40px 100px -40px rgba(110,80,255,.55)}
+.face{position:absolute;left:19%;top:6%;width:62%;aspect-ratio:1;object-fit:cover;-webkit-mask-image:radial-gradient(closest-side,#000 62%,transparent);mask-image:radial-gradient(closest-side,#000 62%,transparent);filter:saturate(1.05);transition:translate .25s ease-out}
+.frame::before{content:"";position:absolute;left:25%;top:14%;width:50%;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,rgba(155,92,246,.45),transparent);filter:blur(10px)}
+.fc{position:absolute;z-index:3;border-radius:16px;overflow:hidden;cursor:pointer;border:1px solid rgba(170,150,255,.45);background:linear-gradient(160deg,#24203a,#2a2240 60%,#2a2240);box-shadow:0 20px 50px -18px rgba(120,80,255,.8),inset 0 0 0 1px rgba(255,255,255,.04);transition:scale .25s,box-shadow .25s,translate .25s ease-out;animation:float 6s ease-in-out infinite;padding:0;font:inherit;color:inherit}
+.fc img{width:100%;height:100%;object-fit:cover;display:block}
+.fc b{position:absolute;left:8px;top:8px;z-index:2;padding:4px 9px;border-radius:999px;background:rgba(11,9,19,.78);border:1px solid rgba(170,150,255,.4);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
+.fc::after{content:"";position:absolute;left:50%;top:50%;width:38px;height:38px;margin:-19px;border-radius:50%;background:rgba(11,9,19,.6) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M9 6v12l10-6z'/%3E%3C/svg%3E") center/18px no-repeat;border:1px solid rgba(255,255,255,.35);opacity:0;transition:.25s}
+.fc:hover{scale:1.07;z-index:5;box-shadow:0 26px 60px -16px rgba(155,92,246,.95)}
+.fc:hover::after,.fc:focus-visible::after{opacity:1}
+.fc:nth-child(1){left:4%;top:5%;width:33%;aspect-ratio:4/4.2;rotate:-5deg}
+.fc:nth-child(2){right:4%;top:4%;width:29%;aspect-ratio:4/4.8;rotate:5deg;animation-delay:-1.5s}
+.fc:nth-child(3){left:3%;top:42%;width:34%;aspect-ratio:4/3.5;rotate:-3deg;animation-delay:-3s}
+.fc:nth-child(4){right:3%;top:42%;width:28%;aspect-ratio:4/4.6;rotate:4deg;animation-delay:-4.5s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.sell{position:absolute;left:0;right:0;bottom:0;z-index:4;padding:60px 18px 18px;text-align:center;background:linear-gradient(180deg,transparent,rgba(11,9,19,.88) 38%,#03040f)}
+.sell small{display:block;font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:#c8c5d1}
+.sell strong{display:block;font-family:Anton,Archivo,Impact,sans-serif;font-weight:400;font-size:clamp(30px,4.2vw,56px);line-height:1.02;text-transform:uppercase;letter-spacing:.005em;background:linear-gradient(180deg,#fff,#a19dad);-webkit-background-clip:text;background-clip:text;color:transparent;margin:4px 0 12px}
+.sell strong em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text}
+.sell-row{display:flex;justify-content:center;flex-wrap:wrap;gap:6px}
+.sell-row button{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:#c8c5d1;font:600 10px "Hanken Grotesk",Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;transition:.2s}
+.sell-row button:hover{border-color:rgba(155,92,246,.7);color:#fff}
+.sell-row svg{width:13px;height:13px;color:var(--violet)}
+.sell-tag{margin-top:10px;font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--dim)}
+
+/* claude */
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.tag{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--violet);display:block;margin-bottom:10px}
+.card p{color:var(--muted);font-size:14.5px;margin-top:10px}
+.term{margin-top:22px;font:13.5px/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;padding:0;overflow:hidden}
+.term-bar{display:flex;align-items:center;gap:7px;padding:12px 18px;border-bottom:1px solid var(--line);color:var(--dim);font-size:12px}
+.term-bar i{width:10px;height:10px;border-radius:50%;background:#2a2733}
+.term-body{padding:20px 22px;color:#d6d3df}
+.term-body .cmd{color:var(--text)}.term-body .cmd b{color:var(--blue)}
+.term-body ul{list-style:none;margin:10px 0}
+.term-body li::before{content:"✓ ";color:#5ee0a0}
+.term-body small{color:var(--dim)}
+.note{font-size:12.5px;color:var(--dim);margin-top:10px}
+
+/* results */
+.results{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.res{padding:0;overflow:hidden}
+.res .vid{position:relative;aspect-ratio:9/12;background:#000}
+.res iframe{width:100%;height:100%;border:0}
+.res .meta{padding:20px 22px 6px}
+.res .shot{width:calc(100% - 28px);margin:10px 14px 16px;border-radius:14px}
+
+/* work */
+.filters{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:34px}
+.filters button{font:inherit;font-size:13.5px;padding:9px 18px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--muted);cursor:pointer}
+.filters button.on{background:#f1eefb;color:#0b0913;border-color:transparent}
+.work{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:20px}
+.proj{padding:0;overflow:hidden;cursor:pointer;transition:.25s;text-align:left;color:inherit;font:inherit;display:block;width:100%}
+.proj:hover{transform:translateY(-4px);border-color:rgba(185,163,254,.45)}
+.thumb{position:relative;aspect-ratio:16/10;background:radial-gradient(120% 120% at 20% 0%,#24203a,#100e18 60%),#100e18;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.thumb img.v{object-fit:contain;position:relative;z-index:1}
+.thumb .bg{position:absolute;inset:-20px;background-size:cover;background-position:center;filter:blur(18px) brightness(.55)}
+.thumb::after{content:"";position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px;border-radius:50%;background:rgba(11,9,19,.6) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M9 6v12l10-6z'/%3E%3C/svg%3E") center/26px no-repeat;border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(6px)}
+.proj .body{padding:20px 22px 22px}
+.cat{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--blue);margin-bottom:8px}
+.proj p{color:var(--muted);font-size:14px;margin:8px 0 14px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:11.5px;padding:4px 10px;border-radius:999px;background:rgba(185,163,254,.1);color:#d6d3df}
+.more{margin-top:34px;text-align:center}
+.view{margin-top:16px;font-size:13.5px;font-weight:600;color:var(--blue)}
+
+/* modal */
+#modal{position:fixed;inset:0;z-index:100;background:rgba(6,5,10,.86);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:20px}
+#modal.open{display:flex}
+.mbox{width:min(1120px,100%);height:min(90vh,900px);background:var(--panel);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.mtop{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;border-bottom:1px solid var(--line);font-weight:600;font-size:14px}
+.mtop button{background:none;border:0;color:var(--text);font-size:24px;cursor:pointer;line-height:1}
+.mfwrap{position:relative;flex:1;display:flex}
+.mbox iframe{flex:1;width:100%;border:0;background:#000}
+.mhead{padding:18px 22px 4px}
+.mhead h3{font-size:22px}
+.mhead p{color:var(--muted);font-size:14px;margin-top:4px}
+.mlist{flex:1;min-height:0;overflow:auto;padding:16px 22px 24px;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));grid-auto-rows:max-content;gap:16px;align-content:start}
+.tile{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--panel2);scroll-margin:16px}
+.tile.focus{border-color:rgba(155,92,246,.9);box-shadow:0 0 0 2px rgba(155,92,246,.45)}
+.vwrap{position:relative;aspect-ratio:9/16;overflow:hidden;background:#000}
+/* covers Google Drive's own pop-out button (top-right of its player) so visitors stay on the site */
+.shield{position:absolute;top:0;right:0;z-index:2;width:72px;height:72px}
+.vwrap .shield{width:calc(72px * var(--s,.6));height:calc(72px * var(--s,.6))}
+.vwrap iframe{position:absolute;left:0;top:0;width:360px;height:640px;border:0;transform-origin:0 0;transform:scale(var(--s,.6))}
+.tile .t{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 14px}
+.tile .t b{font-size:13.5px}
+.tile .t a{flex:none;font-size:12px;color:var(--blue);font-weight:600}
+.count{position:absolute;right:12px;top:12px;z-index:2;padding:5px 11px;border-radius:999px;background:rgba(11,9,19,.8);border:1px solid var(--line);font-size:12px;font-weight:600}
+
+/* services */
+.services{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.services a{display:inline-block;margin-top:16px;font-size:13.5px;color:var(--blue);font-weight:600}
+
+/* about */
+.about{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:start}
+.portrait{aspect-ratio:4/5;border-radius:26px;border:1px solid var(--line);overflow:hidden;background:radial-gradient(100% 80% at 50% 10%,#1d1a2b,#0b0913 70%);display:grid;place-items:center;color:var(--dim);font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+.portrait img{width:100%;height:100%;object-fit:cover}
+.about p{color:var(--muted);margin-top:16px}
+.callout{margin:24px 0;padding:18px 20px;border-radius:16px;border:1px solid rgba(185,163,254,.4);background:rgba(40,34,64,.35);font-size:14.5px}
+.two{grid-template-columns:1fr 1fr}
+
+/* skills */
+.pills{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:900px;margin:0 auto 60px}
+.tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-top:28px}
+.tools small{font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--dim)}
+.tools h4{font-size:17px;margin:6px 0 16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:9px;padding:7px 12px 7px 8px;border:1px solid var(--line);border-radius:12px;font-size:13px;font-weight:600;background:rgba(255,255,255,.03)}
+.chip i{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-style:normal;font-size:10px;font-weight:700;color:#fff}
+
+/* process */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.num{font-family:Archivo,Inter,system-ui,sans-serif;font-size:34px;font-weight:700;color:var(--blue);margin-bottom:14px}
+.why{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:center}
+.why .checks{margin-top:26px}
+.live .top{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:18px}
+.live .top b{color:var(--blue);letter-spacing:0;text-transform:none;font-weight:500;font-size:12px}
+.live .top b::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--pink);margin-right:7px;animation:blink 1.2s infinite}
+@keyframes blink{50%{opacity:.25}}
+.screen{aspect-ratio:16/11;border-radius:16px;border:1px solid var(--line);background:radial-gradient(80% 80% at 50% 50%,#1d1a2b,#06050a 75%);display:flex;align-items:center;justify-content:center;gap:3px;overflow:hidden}
+.screen i{width:3px;border-radius:3px;background:var(--grad);animation:wave 1.4s ease-in-out infinite}
+@keyframes wave{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
+.tracks{display:grid;gap:8px;margin:16px 0}
+.tracks i{height:6px;border-radius:6px;background:rgba(255,255,255,.07);position:relative;overflow:hidden}
+.tracks i::after{content:"";position:absolute;inset:0;width:35%;background:var(--grad);opacity:.7;animation:slide 4s linear infinite}
+.tracks i:nth-child(2)::after{animation-delay:-1.3s;width:22%}.tracks i:nth-child(3)::after{animation-delay:-2.6s;width:48%}
+@keyframes slide{from{transform:translateX(-100%)}to{transform:translateX(300%)}}
+.time{text-align:right;font-family:Archivo,Inter,system-ui,sans-serif;font-weight:600;font-size:14px}
+
+/* experience */
+.exp{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+
+/* faq */
+.faq{max-width:780px;margin:0 auto;display:grid;gap:12px}
+details{border:1px solid var(--line);border-radius:16px;background:rgba(21,19,29,.85);padding:0 22px}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:19px 0;font-weight:600;font-size:15.5px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";flex:none;width:28px;height:28px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-weight:400;color:var(--muted)}
+details[open] summary::after{content:"–"}
+details p{color:var(--muted);font-size:14.5px;padding-bottom:20px}
+
+/* contact */
+.contact{display:grid;grid-template-columns:.85fr 1.15fr;gap:48px;padding:48px}
+.contact h2{margin-bottom:18px}
+.contact .lead{font-size:15.5px}
+.reach{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{display:grid;gap:8px;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:600}
+label.full{grid-column:1/-1}
+label em{color:var(--pink);font-style:normal}
+input,select,textarea{font:15px "Hanken Grotesk",Inter,sans-serif;color:var(--text);background:#1c1a26;border:1px solid var(--line);border-radius:14px;padding:12px 14px;width:100%;letter-spacing:0;text-transform:none}
+input:focus,select:focus,textarea:focus{outline:2px solid rgba(185,163,254,.6);outline-offset:1px}
+textarea{min-height:120px;resize:vertical}
+form .btn{grid-column:1/-1;justify-content:center;padding:15px}
+
+footer{border-top:1px solid var(--line);padding:56px 0 34px;margin-top:40px}
+.foot{display:grid;grid-template-columns:1.4fr 1fr;gap:40px}
+.foot h3{font-size:22px;margin:16px 0 4px}
+.foot p{color:var(--muted);font-size:14px}
+.foot ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px 30px;font-size:14px;color:#d6d3df;margin-top:14px}
+.base{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;border-top:1px solid var(--line);margin-top:40px;padding-top:22px;font-size:12.5px;color:var(--muted)}
+
+.reveal{opacity:0;transform:translateY(18px);transition:.7s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+@media (max-width:900px){
+  section{padding:68px 0}
+  .hero{padding-top:118px}
+  .hero-grid,.about,.why,.contact,.foot,.exp{grid-template-columns:1fr}
+  .collage{max-width:480px;width:100%;margin:0 auto}
+  .three{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}
+  .contact{padding:28px 22px}
+  .links{position:absolute;top:68px;left:0;right:0;flex-direction:column;gap:0;background:rgba(11,9,19,.97);border-bottom:1px solid var(--line);display:none}
+  .links.open{display:flex}.links a{padding:14px 20px;border-top:1px solid var(--line)}
+  #burger{display:block}.nav>.btn{display:none}
+}
+@media (max-width:560px){.steps,.two,form{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header><div class="wrap nav">
+  <a class="logo" href="#home"><span class="mark"><span data-f="initials"></span></span><span data-f="brand"></span></a>
+  <nav class="links" id="links">
+    <a href="#home">Home</a><a href="#work">Work</a><a href="#services">Services</a><a href="#claude">AI Workflows</a><a href="#about">About</a><a href="#process">Process</a><a href="#contact">Contact</a>
+  </nav>
+  <a class="btn primary" href="#contact">Let's Work Together</a>
+  <button id="burger" aria-label="Menu">☰</button>
+</div></header>
+
+<main>
+<section class="hero" id="home">
+<div class="hero-bg" id="heroBg" aria-hidden="true"></div>
+<div class="wrap hero-grid">
+  <div>
+    <div class="pill-eyebrow"><i></i><span data-f="role"></span></div>
+    <h1>I Build VSLs and AI Ads That <span class="g">Stop the Scroll and Scale.</span></h1>
+    <p>Hi, I'm <span data-f="name"></span>. I create VSL creatives, AI-powered UGC, AI drama, 3D animated ads, and short-form performance videos for DTC and e-commerce brands. I also build with Claude directly, turning ad research, scripting, and shot planning into repeatable workflows.</p>
+    <a class="claude-card" href="#claude">
+      <span class="ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9 16.5h6"/></svg></span>
+      <span><b>I Build <span class="g">Winning Ads</span> with <span class="g">Claude</span></b><small>Claude prompting · Custom Skills · brief-to-story workflows for faster, sharper creative</small></span>
+      <span class="arr">→</span>
+    </a>
+    <div class="cta">
+      <a class="btn primary" href="#work">View My Work →</a>
+      <a class="btn outline" href="#results">↗ See Ad Results</a>
+      <a class="btn" href="#contact">Let's Work Together</a>
+    </div>
+    <div class="ticker">VSL <b>•</b> AI UGC <b>•</b> AI Drama <b>•</b> 3D Animated Ads <b>•</b> Short-Form <b>•</b> E-commerce</div>
+  </div>
+  <div class="collage" id="collage">
+    <div class="frame" id="frame">
+      <img class="face" id="face" alt="">
+      <div id="heroCards"></div>
+      <div class="sell">
+        <small>I turn ideas &amp; products into</small>
+        <strong>Videos That <em>Sell</em></strong>
+        <div class="sell-row" id="sellRow"></div>
+        <div class="sell-tag">High-converting · Scroll-stopping · Performance-driven</div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section id="claude"><div class="wrap">
+  <div class="head reveal">
+    <div class="eyebrow">Claude-Powered Workflows</div>
+    <h2>I Build <span class="g">Winning Ads</span> with <span class="g">Claude</span></h2>
+    <p class="lead">Beyond editing, I work with AI agents directly: prompting Claude in depth and packaging repeatable steps into custom Skills, so creative work starts from research instead of guesswork and gets delivered faster.</p>
+  </div>
+  <div class="three reveal">
+    <div class="card"><span class="tag">Strategy</span><h3>Reverse-Engineering Winning Ads</h3><p>I break down high-spend ads with a teardown framework covering hook, structure, pacing, and offer, then rebuild those proven patterns around your product.</p></div>
+    <div class="card"><span class="tag">Creative</span><h3>From Brief to Story and Shots</h3><p>A client brief goes in; an original story, script, and shot plan come out in the format that fits: UGC, AI drama, 3D animation, or talking head.</p></div>
+    <div class="card"><span class="tag">Speed</span><h3>Efficient Work, Faster Delivery</h3><p>Custom Skills turn hours of setup into a single command, so more time goes into the creative itself and you get polished work sooner.</p></div>
+  </div>
+  <div class="card term reveal">
+    <div class="term-bar"><i></i><i></i><i></i>&nbsp; claude · brief-to-story</div>
+    <div class="term-body">
+      <div class="cmd"><b>›</b> /skill brief-to-story</div>
+      <small>brief: client-brief.pdf · reference: winning-ad.mp4</small>
+      <ul>
+        <li>Reference ad torn down: hook, beats, pacing, offer</li>
+        <li>Hook candidates written and ranked</li>
+        <li>Original story and script drafted in the reference format</li>
+        <li>Shot list and first-frame prompts generated</li>
+        <li>Realism QA pass on every UGC shot</li>
+      </ul>
+      <small>skill run complete</small>
+    </div>
+  </div>
+  <p class="note">Example of how a Skill run looks. The actual steps depend on the project.</p>
+</div></section>
+
+<section id="results" hidden><div class="wrap">
+  <div class="head reveal">
+    <div class="eyebrow">Performance Highlights</div>
+    <h2>Ads With <span class="g">Real Results</span></h2>
+    <p class="lead">Creatives backed by paid-ad performance data.</p>
+  </div>
+  <div class="results" id="resultsGrid"></div>
+</div></section>
+
+<section id="work"><div class="wrap">
+  <div class="head center reveal">
+    <div class="eyebrow">Selected Work</div>
+    <h2>Selected <span class="g">Work</span></h2>
+    <p class="lead">A collection of VSL creatives, AI-powered ads, animated product videos, and short-form content made for brands and online audiences.</p>
+  </div>
+  <div class="filters" id="filters"></div>
+  <div class="work" id="workGrid"></div>
+</div></section>
+
+<section id="services"><div class="wrap">
+  <div class="head reveal">
+    <div class="eyebrow">Services</div>
+    <h2>What I Can <span class="g">Create for You</span></h2>
+    <p class="lead">From a raw brief to AI-powered campaigns, I make videos built to hold attention, communicate clearly, and sell the product.</p>
+  </div>
+  <div class="services reveal" id="servicesGrid"></div>
+</div></section>
+
+<section id="about"><div class="wrap about">
+  <div class="portrait reveal" id="portrait">Your photo here</div>
+  <div class="reveal">
+    <div class="eyebrow">About Me</div>
+    <h2>Creatives built to <span class="g">convert.</span></h2>
+    <p>Hi, I'm <span data-f="name"></span>, an AI video editor focused on VSLs and ad creatives made to perform with real spend behind them.</p>
+    <p>My work covers direct-response VSLs, AI-powered UGC, 3D animated ads, and short-form videos for DTC and e-commerce brands, usually starting from a client brief and a reference ad.</p>
+    <p>I combine editing, storytelling, AI generation, and direct-response structure to turn a brief into content that feels clear, modern, and ready for paid social.</p>
+    <div class="callout">I also build with AI directly: I prompt Claude for research, scripting, and production planning, and write custom Skills that turn repeatable steps into one-command workflows.</div>
+    <ul class="checks two" id="aboutChecks"></ul>
+  </div>
+</div></section>
+
+<section id="skills"><div class="wrap">
+  <div class="head center reveal"><div class="eyebrow">Skills &amp; Tools</div><h2>Creative <span class="g">Skills</span></h2></div>
+  <div class="pills reveal" id="pills"></div>
+  <div class="center reveal"><h3 style="font-size:26px">Tools I Work With</h3><p class="lead" style="font-size:14.5px;margin-top:8px">The creative apps and platforms I use to bring projects to life.</p></div>
+  <div class="tools reveal" id="tools"></div>
+</div></section>
+
+<section id="process"><div class="wrap">
+  <div class="head center reveal"><div class="eyebrow">Creative Process</div><h2>How I <span class="g">Work</span></h2></div>
+  <div class="steps reveal">
+    <div class="card"><div class="num">01</div><h3>Understand</h3><p>Review the brief, product, audience, platform, references, and the main objective.</p></div>
+    <div class="card"><div class="num">02</div><h3>Plan</h3><p>Lock the angle, hook, script, structure, shot list, and the assets required.</p></div>
+    <div class="card"><div class="num">03</div><h3>Create</h3><p>Generate and edit scenes, add voice, captions, sound design, and motion.</p></div>
+    <div class="card"><div class="num">04</div><h3>Refine</h3><p>Review, revise, tighten pacing, check consistency, and export for each platform.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap why">
+  <div class="reveal">
+    <div class="eyebrow">Why Work With Me</div>
+    <h2>More Than Just <span class="g">Video Editing</span></h2>
+    <p class="lead" style="margin-top:16px">Every project combines creative editing, direct-response thinking, AI-assisted production, and platform-focused execution.</p>
+    <ul class="checks" id="whyChecks"></ul>
+  </div>
+  <div class="card live reveal">
+    <div class="top"><span>Live Edit</span><b>Rendering</b></div>
+    <div class="screen" id="screen"></div>
+    <div class="tracks"><i></i><i></i><i></i></div>
+    <div class="time">00:47 / 02:15</div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="head center reveal">
+    <div class="eyebrow">Selected Experience</div>
+    <h2>Experience &amp; <span class="g">Creative Focus</span></h2>
+    <p class="lead">Hands-on work across direct-response video, AI-assisted production, and product advertising for digital platforms.</p>
+  </div>
+  <div class="exp reveal" id="exp"></div>
+</div></section>
+
+<section id="faq"><div class="wrap">
+  <div class="head center reveal"><div class="eyebrow">FAQ</div><h2>Frequently Asked <span class="g">Questions</span></h2></div>
+  <div class="faq reveal" id="faqList"></div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+  <div class="card contact reveal">
+    <div>
+      <div class="eyebrow">Contact</div>
+      <h2>Have a Project <span class="g">in Mind?</span></h2>
+      <p class="lead">Tell me about your product, campaign, or video idea. Let's create something clear, engaging, and built for your audience.</p>
+      <div class="reach" id="reach"></div>
+    </div>
+    <form id="form">
+      <label>Name <em>*</em><input name="Name" required></label>
+      <label>Email <em>*</em><input name="Email" type="email" required></label>
+      <label>Company or Brand<input name="Company"></label>
+      <label>Project Type<select name="Project type" id="ptype"><option value="">Select an option</option></select></label>
+      <label>Estimated Budget<input name="Budget" placeholder="e.g. $1k–$3k"></label>
+      <label>Target Platform<input name="Platform" placeholder="TikTok, YouTube, Meta..."></label>
+      <label>Preferred Deadline<input name="Deadline" type="date"></label>
+      <label>File or Project Link<input name="Link" placeholder="Drive, Dropbox, Frame.io"></label>
+      <label class="full">Project Details <em>*</em><textarea name="Details" required placeholder="Tell me about the project, audience, references..."></textarea></label>
+      <button class="btn primary" id="send" type="submit">Send Message</button>
+    </form>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div class="foot">
+    <div>
+      <a class="logo" href="#home"><span class="mark"><span data-f="initials"></span></span><span data-f="brand"></span></a>
+      <h3 data-f="name"></h3><p data-f="roleLine"></p>
+    </div>
+    <div>
+      <div class="eyebrow" style="color:var(--muted)">Navigate</div>
+      <ul><li><a href="#work">Work</a></li><li><a href="#services">Services</a></li><li><a href="#about">About</a></li><li><a href="#process">Process</a></li><li><a href="#faq">FAQ</a></li><li><a href="#contact">Contact</a></li></ul>
+    </div>
+  </div>
+  <div class="base"><span>© <span id="yr"></span> <span data-f="name"></span>. All rights reserved.</span><span>Built with intention.</span></div>
+</div></footer>
+
+<div id="modal" role="dialog" aria-modal="true"><div class="mbox">
+  <div class="mtop"><span style="display:flex;gap:12px;align-items:center"><button id="mback" class="btn" style="padding:6px 12px;font-size:12.5px" hidden>← Back</button><span id="mtitle"></span></span><span style="display:flex;gap:14px;align-items:center"><button id="mclose" aria-label="Close">×</button></span></div>
+  <div id="mhead" class="mhead" hidden><h3 id="mcat"></h3><p id="mdesc"></p></div>
+  <div id="mlist" class="mlist"></div>
+  <div class="mfwrap" id="mfwrap"><iframe id="mframe" allow="autoplay; fullscreen" allowfullscreen></iframe><div class="shield" aria-hidden="true"></div></div>
+</div></div>
+
+<script>
+/* =====================================================================
+   EDIT THIS BLOCK — everything personal on the site comes from here.
+   ===================================================================== */
+const SITE = {
+  name: "Fuen Belarma",
+  brand: "FB.",
+  initials: "FB",
+  role: "AI Video Editor • VSL Creative Specialist",
+  roleLine: "AI Video Editor and VSL Creative Specialist",
+  email: "belarmachristian@gmail.com",
+  whatsapp: "639912243713",            // digits only with country code
+  photo: "images/me.jpg",
+  heroImage: "images/me.jpg",        // centre photo in the hero collage
+  /* Hero collage cards: [label, Drive video ID, icon (cube | user | play | bolt)] — click plays the video */
+  heroCards: [
+    ["3D Animation", "1Y--WhaMpi120AIVTZxQlmUy4nv9LDbqh", "cube"],
+    ["AI UGC", "1TLp7Tv184VIMdQiNRE2mdU0ap-lDAqIf", "user"],
+    ["AI VSL", "1Hpz7rIVFQtsAUYBEQw0w-gTAX6liECqR", "play"],
+    ["AI Drama", "1zNEYhKmwea54HfjOEsJhszD2gx5DEm-c", "bolt"],
+  ],
+  /* Category cards in "All Projects": Drive folder + short description */
+  categories: {
+    "AI Drama": { desc: "Story-driven AI drama creatives that hook with a scene and land on the product." },
+    "3D Animation": { desc: "Pixar-style and cinematic 3D product ads with character-driven stories." },
+    "AI UGC": { desc: "Phone-native AI creator ads: testimonials, product-in-hand demos and app walkthroughs." },
+    "VSL and Ads": { desc: "Direct-response VSLs and performance ads built around a strong hook, a clear story and a CTA." },
+    "Claymation": { desc: "Claymation-style AI product ads with a playful, tactile look." },
+    "Skeleton Ads": { desc: "AI skeleton-character ads: an instantly recognisable, scroll-stopping lead that hooks fast and carries the product story." },
+    "AI Slop": { desc: "Lo-fi, scroll-native AI ads that look deliberately raw, built to stop the thumb at the top of the funnel." },
+    "AI Song": { desc: "Music-led AI ads where characters sing the product story: catchy, replayable and built to hook." },
+    "Video Editing": { desc: "Traditional editing on real footage: gym and membership promos, podcast clips and hype edits with captions, pacing and sound design." },
+    "Podcast": { desc: "Podcast-style video with clean captions and pacing." },
+  },
+  driveFolder: "19lZ8f6jMZ8bfmp57bOQxD4uYSxesuHxp",
+
+  /* One entry per video. driveId = the ID from a Drive FILE link (drive.google.com/file/d/THIS_PART/view).
+     Thumbnails come from Drive automatically; add thumb: "images/x.jpg" to override one. */
+  projects: [
+    { title: "UltimaPeak AI Drama", category: "AI Drama", driveId: "1zNEYhKmwea54HfjOEsJhszD2gx5DEm-c",
+      desc: "Story-led AI drama for UltimaPeak: a tense, relatable scene that hooks first and lands on the product.", tags: ["AI Drama", "Story", "Hook"] },
+    { title: "UltimaPeak AI Drama: Hook 2", category: "AI Drama", driveId: "1_mZlcIEE0V-S06u7JOuVv8qd2dDTu2Q3",
+      desc: "Same UltimaPeak drama with a different opening, built for hook testing.", tags: ["AI Drama", "Hook Test"] },
+    { title: "UltimaPeak AI Drama: Hook 3", category: "AI Drama", driveId: "1LTAhGK9GLaGOyRGQcaVB-lzHgcv6mo-Y",
+      desc: "Third hook variation of the UltimaPeak drama.", tags: ["AI Drama", "Hook Test"] },
+    { title: "Harrington AI Drama", category: "AI Drama", driveId: "1lL41GDXEQ7Mxp8M_7IXbf_1Mfv49n1wm",
+      desc: "Cinematic AI drama for Harrington, opening on an emotional moment before the product story.", tags: ["AI Drama", "Cinematic", "Story"] },
+    { title: "AI Drama Ad (Khush & Ike)", category: "AI Drama", driveId: "1_Ro9ucddPTBoKzKo-b1NxTJji29jeseg",
+      desc: "Story-driven AI drama for e-commerce: a relatable scene that hooks first and lands on the product.", tags: ["AI Drama", "Story", "E-commerce"] },
+    { title: "AI Drama Ad (Khush & Ike, v2)", category: "AI Drama", driveId: "1Oqs8072kzly22F8H-PWS8NEL-6c6zjR2",
+      desc: "Second cut of the Khush & Ike AI drama, testing a new opening and pacing.", tags: ["AI Drama", "Dialogue", "Hook Test"] },
+    { title: "AI Drama Ad (Zach & Ike)", category: "AI Drama", driveId: "1S_QLL_WXfkuiSHvbybcBQ6_cgkPSrdQO",
+      desc: "Two-character AI drama for e-commerce, built around a scene-led hook that turns into the product pitch.", tags: ["AI Drama", "Dialogue", "E-commerce"] },
+    { title: "Demon Killa Demo", category: "AI Drama", driveId: "1NDt7Ua5AOgwWYYX0FIKOurWNGMR5e99j",
+      desc: "AI drama demo for e-commerce: a cinematic, story-first scene that builds tension before the product reveal.", tags: ["AI Drama", "Cinematic", "Demo"] },
+    { title: "Phantom Wedding: Open Boutonniere", category: "AI Drama", driveId: "1yXnAjeXxzbpfjddvniLjG92vH--QSHgK",
+      desc: "Cinematic AI drama set at a wedding, opening on an emotional moment before the product story.", tags: ["AI Drama", "Cinematic", "Emotional Hook"] },
+    { title: "Phantom Precision Strap: Hook 01", category: "AI Drama", driveId: "1AQwKrSEruO5W9zJ7ZkjQuJ3fyDePZ8hV",
+      desc: "Hyper-realistic AI drama for Phantom's Precision Strap, hook variation 1 of 4: a new opening on the same cinematic story, built to test which hook scales.", tags: ["AI Drama", "Hyper-Realistic", "Hook Test"] },
+    { title: "Phantom Precision Strap: Hook 02", category: "AI Drama", driveId: "1fxkj9lcnArW5wTWgdyYjW2_nqfy-YNji",
+      desc: "Hyper-realistic AI drama for Phantom's Precision Strap, hook variation 2 of 4: a new opening on the same cinematic story, built to test which hook scales.", tags: ["AI Drama", "Hyper-Realistic", "Hook Test"] },
+    { title: "UltimaPeak AI Animation", category: "3D Animation", driveId: "1Y--WhaMpi120AIVTZxQlmUy4nv9LDbqh",
+      desc: "Animated ad for UltimaPeak with character-driven storytelling built around the product.", tags: ["3D", "Animation", "Character"] },
+    { title: "UltimaPeak AI Animation: Hook 2", category: "3D Animation", driveId: "1k-WbAzDdgLNQ9skMEtcDJBF23WjH3qSw",
+      desc: "Second opening for the UltimaPeak animation, for hook testing.", tags: ["3D", "Animation", "Hook Test"] },
+    { title: "Zach & Ike Animation Ad", category: "3D Animation", driveId: "1OrmdgI3KVL-tHmUVftXFyJ6WGGpI0-CV",
+      desc: "Animated two-character ad with a story-first structure and a clean product payoff.", tags: ["3D", "Animation", "Dialogue"] },
+    { title: "Whisko Hook 01", category: "3D Animation", driveId: "1BB7agBdGNinH4nUCr9E7h86jnyF66mtW",
+      desc: "Hook variant 01 of the Whisko Pixar-style ad: same story, a different opening, with on-screen text.", tags: ["3D", "Hook Test", "Text Overlay"] },
+    { title: "Whisko Hook 02", category: "3D Animation", driveId: "1iPob2VZluRM_PfW6mHM9QrOKCSI1zEll",
+      desc: "Hook variant 02 of the Whisko Pixar-style ad: same story, a different opening, with on-screen text.", tags: ["3D", "Hook Test", "Text Overlay"] },
+    { title: "Whisko Hook 03", category: "3D Animation", driveId: "1ozdem-NADmSlhropSUiL5CnE3svVQObF",
+      desc: "Hook variant 03 of the Whisko Pixar-style ad: same story, a different opening, with on-screen text.", tags: ["3D", "Hook Test", "Text Overlay"] },
+    { title: "Whisko Hook 04", category: "3D Animation", driveId: "14inn9BUhMaHRpDZJ2rrM_jJw2aUpaQyJ",
+      desc: "Hook variant 04 of the Whisko Pixar-style ad: same story, a different opening, with on-screen text.", tags: ["3D", "Hook Test", "Text Overlay"] },
+    { title: "Whisko Hook 05", category: "3D Animation", driveId: "1D5vfI0R8V9KCsCdbF_0hSmu6xCeQ43Ij",
+      desc: "Hook variant 05 of the Whisko Pixar-style ad: same story, a different opening, with on-screen text.", tags: ["3D", "Hook Test", "Text Overlay"] },
+    { title: "Fitness Wear 3D Ad", category: "3D Animation", driveId: "1ASd9LfLS7kHV63syph6sXsjOL1_80ug3",
+      desc: "Animated ad for an activewear brand with stylised 3D visuals and energetic pacing.", tags: ["3D", "Motion", "Apparel"] },
+    { title: "Gourmet Coffee 3D Ad", category: "3D Animation", driveId: "194TwAfjPDB7TnNvcOzasJmoCt8j_O-dj",
+      desc: "Appetite-led 3D animated ad for a gourmet coffee product.", tags: ["3D", "Food & Drink"] },
+    { title: "UltimaPeak AI UGC", category: "AI UGC", driveId: "1TLp7Tv184VIMdQiNRE2mdU0ap-lDAqIf",
+      desc: "Phone-native AI creator ad for UltimaPeak with natural delivery and a direct-response script.", tags: ["AI Creator", "Direct Response"] },
+    { title: "UltimaPeak AI UGC: Hook 2", category: "AI UGC", driveId: "1O7rUXcGcfhd270VvT0I1PPNFGyg6Dn-O",
+      desc: "Second opening for the UltimaPeak AI UGC ad, for hook testing.", tags: ["AI Creator", "Hook Test"] },
+    { title: "Harrington AI UGC", category: "AI UGC", driveId: "1nnjlx-qVhQXBPeD-68AnmlpOeeHp6j60",
+      desc: "AI creator ad for Harrington with product-in-hand moments and a clear call to action.", tags: ["AI Creator", "Product Demo"] },
+    { title: "Harrington AI UGC: Version 2", category: "AI UGC", driveId: "1DWzeBnHj8irJIpHgrvxMy6nWgbOpMbCL",
+      desc: "Alternate cut of the Harrington AI UGC ad.", tags: ["AI Creator", "Variant"] },
+    { title: "Credit Repair AI UGC (v3)", category: "AI UGC", driveId: "1d45O0fydIJvvAoppgP_th6b6y8H3tnXW",
+      desc: "Third creative variant for the same offer, testing a new opening and pacing.", tags: ["AI Creator", "Hook Variant"] },
+    { title: "Credit Repair AI UGC (v2)", category: "AI UGC", driveId: "1-vjfGV-Qoqs_NhtjqtOWWntMRkwzz_29",
+      desc: "Second angle on the credit repair offer with a different hook and creator.", tags: ["AI Creator", "Hook Variant"] },
+    { title: "Credit Repair AI UGC (v1)", category: "AI UGC", driveId: "1WzJjH7il3zedw-4X2ygmA9lNMZf1B-1U",
+      desc: "AI creator testimonial-style ad for a credit repair offer, written to a direct-response script.", tags: ["AI Creator", "Testimonial", "Script"] },
+    { title: "Elvarim AI UGC", category: "AI UGC", driveId: "1eFhZGYLkvHpIMYEzsBCciWVZdxhhflTU",
+      desc: "Heart-health AI UGC ad with an expert-led explainer, built for trust and a clear call to action.", tags: ["AI Creator", "Health", "Expert"] },
+    { title: "EZWays Credit AI UGC", category: "AI UGC", driveId: "1pBT7U5FAucSGp_3rnEgt_3pDEWT0r6Zb",
+      desc: "AI UGC ad for a credit service, phone-native delivery with conversion-focused scripting.", tags: ["AI Creator", "Phone-Native"] },
+    { title: "Elbow Support AI UGC", category: "AI UGC", driveId: "1b-mmpYKukzHGkcnWiMgJ1KKpbHu-6hGp",
+      desc: "Product-in-hand AI UGC creative for an elbow support product, variant 2.", tags: ["Product Demo", "AI Creator"] },
+    { title: "EZWays Trading App AI UGC", category: "AI UGC", driveId: "1r9feHDBotneNqC-UtGSl_F9Vf_4zYBUl",
+      desc: "AI creator ad for a trading app, built around a relatable hook and app demonstration.", tags: ["AI Creator", "App Demo"] },
+    { title: "UltimaPeak VSL", category: "VSL and Ads", driveId: "1Hpz7rIVFQtsAUYBEQw0w-gTAX6liECqR",
+      desc: "Direct-response VSL for UltimaPeak: hook, problem, proof and a clear offer.", tags: ["VSL", "Direct Response", "Offer"] },
+    { title: "Aesop Skincare VSL", category: "VSL and Ads", driveId: "18I8hxfSL3UkVcVH1SdZn0sTWfx-BqiJr",
+      desc: "AI-produced video sales letter for a premium skincare brand, built around a clear hook and benefit-led story.", tags: ["Hook", "Storytelling", "CTA"] },
+    { title: "Color Swatch Product Video", category: "VSL and Ads", driveId: "1dhUjYjLur8yvTbVBHPIXNpFVUzyzN2rr",
+      desc: "Product-focused ad creative presenting colour options with clean pacing and visual consistency.", tags: ["Product", "Motion", "Color"] },
+    { title: "Lux Organic VSL", category: "VSL and Ads", driveId: "1k3UHKiUXfeBZmWD6wpElNwjgUFvpHfI-",
+      desc: "Conversion-focused VSL for an organic product line with lifestyle visuals and a clear offer.", tags: ["Hook", "B-roll", "Offer"] },
+    { title: "Scentiment Fragrance Ad", category: "VSL and Ads", driveId: "1mdVJSB-ivMqQYxWPka58UxmJzxKdRZdE",
+      desc: "UGC-style direct-response creative for a fragrance brand, scripted for paid social.", tags: ["UGC Style", "Script", "CTA"] },
+    { title: "Primal Queen Claymation Ad", category: "Claymation", driveId: "1Gn0NJCpHfd9J08_rhTKi8DCnKMgH0O17",
+      desc: "Claymation-style AI product ad for Primal Queen with a playful, tactile look.", tags: ["Claymation", "Product", "Stylised"] },
+    { title: "Naturiq NexGenPrime Claymation Ad", category: "Claymation", driveId: "12CaTQUHVS4WviJblomU1JnsI1ZJhumBJ",
+      desc: "Claymation-style AI product ad for Naturiq NexGenPrime, with a handcrafted stop-motion look built around the product.", tags: ["Claymation", "Product", "Stylised"] },
+    { title: "UltimaPeak Skeleton Ad 1", category: "Skeleton Ads", driveId: "1u-nGqpliDLFHQyc8JNKvIthVknOo96ZH",
+      desc: "AI skeleton-character ad for UltimaPeak: a bold, scroll-stopping skeleton lead that carries the hook into the product story.", tags: ["Skeleton", "Character", "Scroll-Stopper"] },
+    { title: "UltimaPeak Skeleton Ad 2", category: "Skeleton Ads", driveId: "1SPCD8C_UCCSCRgqv0rb1Aj-oJtclJDlx",
+      desc: "Second UltimaPeak skeleton ad, testing a new hook and story beat with the same skeleton lead.", tags: ["Skeleton", "Hook Test", "Character"] },
+    { title: "UltimaPeak Skeleton Ad 3", category: "Skeleton Ads", driveId: "1bv5DilBsfoirm5BDfUyCIbJJuomojw5O",
+      desc: "Third UltimaPeak skeleton ad variation, built to find the angle that scales.", tags: ["Skeleton", "Variation", "Scroll-Stopper"] },
+    { title: "AI Slop Ad 02", category: "AI Slop", driveId: "1jTiZ-yeV2y9NbUKV0G5ew8RRYQDxo7eB",
+      desc: "Lo-fi, scroll-native AI ad in the AI slop style: raw on purpose and built to stop the thumb.", tags: ["AI Slop", "Scroll-Stopper", "Top of Funnel"] },
+    { title: "AI Song Ad 01", category: "AI Song", driveId: "1kCYkY-zwS_talGXBUZ7TtWRKMROuo7u3",
+      desc: "Musical AI ad where the product story is sung, built for a catchy hook and replay value.", tags: ["AI Song", "Music", "Hook"] },
+    { title: "Elite Performance Gym", category: "Video Editing", driveId: "1Opbk_ye1NcLsZvIv6IZvMFDOdCNkr0kX",
+      desc: "Promo edit for a performance gym with punchy cuts, motion text and a high-energy pace.", tags: ["Gym", "Promo", "Motion Text"] },
+    { title: "GGRE Podcast: The Secret to Success", category: "Video Editing", driveId: "19Tlff4kwNZ5Y2ZFCPdwqAQStTR9mcoaj",
+      desc: "Podcast clip edited for social, with captions, pacing and a hook pulled from the conversation.", tags: ["Podcast", "Captions", "Short-Form"] },
+    { title: "Jazzy: Your Membership Elevated", category: "Video Editing", driveId: "19nyZ7jUu2Kg_6ysTRke-8DHrORTIzkzt",
+      desc: "Membership promo edit with clean pacing, branded text and a clear call to action.", tags: ["Membership", "Promo", "CTA"] },
+    { title: "Keep Showing Up", category: "Video Editing", driveId: "1HdDSDufL4L8NkcHFywcsEwNhQ4SjXY51",
+      desc: "Motivational edit cut to music, built around rhythm, pacing and on-screen text.", tags: ["Motivational", "Music Cut", "Pacing"] },
+    { title: "PWB: Stronger and Better (Kieran Hype)", category: "Video Editing", driveId: "1PhyDvC-W50I-M9g3wH_zyh-V1mIXQn6j",
+      desc: "Hype edit for PWB featuring Kieran, with fast cuts, sound design and bold captions.", tags: ["Hype", "Sound Design", "Captions"] },
+    { title: "The Full Vitality Membership", category: "Video Editing", driveId: "1yza64ZaxpgMM5_YseMkg813M0LQHBiuT",
+      desc: "Membership explainer edit that walks through the offer with clear structure and captions.", tags: ["Membership", "Explainer", "Captions"] },
+    { title: "AI Podcast Clip", category: "Podcast", driveId: "1OJ45aZTb8Wop8cEcNeQy4LFn7-VPbNM9",
+      desc: "AI-produced podcast-style video test with clean captions and pacing.", tags: ["Podcast", "Captions"] },
+  ],
+
+  /* "Ads With Real Results". driveId = the ad's video (leave "" for no video), image = the results screenshot. */
+  results: [
+    { title: "Matt & Bow", type: "AI Song Ad", driveId: "1lhsi_B3yJHoCMDyDz_n9qnFZuwbIsgL_", image: "images/results-1.png" },
+    { title: "Naturiq NexGenPrime", type: "Claymation Ad", driveId: "12CaTQUHVS4WviJblomU1JnsI1ZJhumBJ", image: "images/results-2.png" },
+    { title: "Whisko", type: "3D Animation (Pixar Style)", driveId: "1gCfc_hx2-e7ylDityOkTqAFuDyRRco5-", image: "images/results-4.png" },
+    // $778 card (images/results-3.png) hidden for now: add it back with a video when ready
+  ],
+
+  services: [
+    ["VSL and Performance Ads", "Direct-response videos with strong hooks, problem-solution stories, and clear calls to action."],
+    ["AI UGC Advertisements", "AI creator videos, product demos, testimonial-style formats, and lifestyle creatives."],
+    ["3D Animated Ads", "Character-driven animated stories and cinematic product presentations."],
+    ["Short-Form Video Editing", "Reels, TikTok, Shorts, and branded social creatives with captions and sound design."],
+    ["DTC and E-commerce Creatives", "Product ads for online stores, TikTok Shop, Meta Ads, landing pages, and launches."],
+    ["Ad Research and Teardowns", "Finding high-spend winning ads in your niche and breaking down why they work."],
+    ["Claude AI Workflows", "Advanced Claude prompting and custom Skills that turn repeatable creative steps into one-command workflows."],
+  ],
+  aboutChecks: ["VSL and direct-response experience", "AI-assisted video production", "DTC and e-commerce creative production", "3D and character-driven content", "Brief-to-creative client work", "Remote collaboration available", "Mobile-first video production", "Adaptable creative styles", "Claude prompting and custom Skills"],
+  skills: ["Claude Prompting", "Custom Claude Skills", "VSL Editing", "Direct-Response Editing", "AI Video Generation", "AI UGC Production", "3D Animated Ads", "Ad Teardowns", "Scriptwriting", "Hook Writing", "Short-Form Video Editing", "Caption Animation", "Sound Design", "Voiceover Direction", "Color Correction", "Storytelling", "Pacing", "Visual Consistency", "E-commerce Advertising", "Creative Direction"],
+  /* [category, [[tool name, badge letters, badge colour], ...]] — edit to match the tools you actually use */
+  tools: [
+    ["AI Agent & Automation", [["Claude", "C", "#d97757"], ["MCP Servers", "M", "#1c2033"]]],
+    ["Video Editing Software", [["Adobe Premiere Pro", "Pr", "#7b61ff"], ["CapCut", "CC", "#111111"]]],
+    ["Motion Graphics Software", [["Adobe After Effects", "Ae", "#8f7bff"]]],
+    ["AI Video Tools", [["Higgsfield", "H", "#ff6b35"], ["Google Flow", "GF", "#3b82f6"], ["Grok AI", "G", "#1c2033"]]],
+    ["Audio Editing Tools", [["ElevenLabs", "11", "#ffffff", "#111"], ["Adobe Podcast", "AP", "#9b7bff"]]],
+    ["Design Tools", [["Canva", "C", "#00c4cc"], ["Photoshop", "Ps", "#2f8cff"], ["Illustrator", "Ai", "#ff9a00"]]],
+    ["Project Management Tools", [["Trello", "T", "#0079bf"], ["ClickUp", "CU", "#7b68ee"], ["Slack", "S", "#4a154b"]]],
+  ],
+  whyChecks: ["Strong attention to visual consistency", "Content designed for mobile-first platforms", "Clear and responsive communication", "Understanding of hooks and audience retention", "Research-led concepts based on ads that already work", "Claude prompting and custom Skills", "Flexible styles for different brands", "Organized project delivery", "Focus on creativity and business objectives", "Content adapted for multiple platforms"],
+  experience: [
+    ["VSL and Direct-Response Creatives", "Building video sales letters from client briefs, structured around hook, problem, solution, proof, and call to action."],
+    ["AI Video Production", "Creating AI-generated creators, product demonstrations, lifestyle scenes, and branded video content."],
+    ["3D Animated Ads", "Producing character-driven animated stories and product ads in a stylised 3D look."],
+    ["Short-Form Content", "Editing vertical videos for TikTok, Reels, and Shorts with strong hooks, pacing, captions, and sound design."],
+    ["Claude Skills and Workflows", "Prompting Claude and building custom Skills so ad research, scripting, and shot planning run as repeatable workflows."],
+  ],
+  faq: [
+    ["What type of projects do you accept?", "VSL creatives, AI UGC, 3D animated ads, short-form content, social media advertisements, and DTC or e-commerce content."],
+    ["Can you work from just a brief?", "Yes. A brief plus any reference ads you like is enough to develop the angle, script, and shot plan."],
+    ["Can you create a video without traditional footage?", "Yes. Many projects are produced fully with AI-generated visuals, voice, and motion, with product images as the starting point."],
+    ["Do you offer revisions?", "Yes. Revisions are part of the process and the number of rounds is agreed before the project starts."],
+    ["Can you create videos for different platforms?", "Yes. Each video is paced and exported for where it will run: Meta, TikTok, YouTube, or a landing page."],
+    ["Can you create different aspect ratios?", "Yes. 9:16, 4:5, 1:1, and 16:9 versions can be delivered from the same project."],
+    ["How can I send my project files?", "Share a Google Drive, Dropbox, or Frame.io link through the contact form."],
+    ["Do you work remotely?", "Yes. All projects are handled remotely with clear updates along the way."],
+    ["Do you set up Claude prompts or Skills?", "Yes. I can build prompts and custom Skills for ad research, scripting, and creative production workflows."],
+  ],
+};
+/* ============================ END OF EDIT BLOCK ============================ */
+
+const $ = s => document.querySelector(s), el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+document.querySelectorAll("[data-f]").forEach(n => n.textContent = SITE[n.dataset.f] || "");
+document.title = `${SITE.name} | ${SITE.roleLine}`;
+$("#yr").textContent = new Date().getFullYear();
+/* hero collage */
+$("#face").src = SITE.heroImage || SITE.photo || ""; $("#face").alt = SITE.name;
+if (!SITE.heroImage && !SITE.photo) $("#face").remove();
+const thumbUrl = (id, w = 600) => `https://drive.google.com/thumbnail?id=${id}&sz=w${w}`;
+const ICONS = {
+  cube: '<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/>',
+  user: '<circle cx="12" cy="8" r="3.5"/><path d="M5 20c1-4 4-6 7-6s6 2 7 6"/>',
+  play: '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/>',
+  bolt: '<path d="M13 2L5 14h6l-1 8 8-12h-6z"/>'
+};
+SITE.heroCards.forEach(([label, id, icon], i) => {
+  const c = el("button", "fc", `<b>${esc(label)}</b><img src="${thumbUrl(id)}" alt="${esc(label)} example" onerror="this.remove()">`);
+  c.dataset.d = [18, 22, 14, 20][i] || 16; c.onclick = () => openItem({ title: label, driveId: id }); c.setAttribute("aria-label", "Play " + label + " example");
+  $("#heroCards").append(c);
+  const r = el("button", "", `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">${ICONS[icon]}</svg>${esc(label)}`);
+  r.onclick = () => openItem({ title: label, driveId: id }); $("#sellRow").append(r);
+});
+SITE.heroCards.slice(0, 3).forEach(([, id]) => $("#heroBg").append(Object.assign(el("span"), { style: `background-image:url('${thumbUrl(id, 500)}')` })));
+(() => {
+  const col = $("#collage"), fr = $("#frame"), face = $("#face");
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !matchMedia("(hover: hover)").matches) return;
+  col.addEventListener("mousemove", e => {
+    const r = col.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+    fr.style.transform = `rotateY(${x * 9}deg) rotateX(${-y * 9}deg)`;
+    fr.querySelectorAll(".fc").forEach(c => c.style.translate = `${x * c.dataset.d}px ${y * c.dataset.d}px`);
+    if (face) face.style.translate = `${-x * 8}px ${-y * 8}px`;
+  });
+  col.addEventListener("mouseleave", () => { fr.style.transform = ""; fr.querySelectorAll(".fc").forEach(c => c.style.translate = ""); if (face) face.style.translate = ""; });
+})();
+if (SITE.photo) $("#portrait").innerHTML = `<img src="${esc(SITE.photo)}" alt="${esc(SITE.name)}">`;
+
+/* modal */
+const modal = $("#modal"), frame = $("#mframe"), mlist = $("#mlist");
+const thumbHTML = id => { const src = thumbUrl(id, 700); return `<div class="bg" style="background-image:url('${src}')"></div><img class="v" loading="lazy" src="${src}" alt="" onerror="this.parentNode.innerHTML=''">`; };
+/* Drive's player has a minimum layout width; render it at 360×640 and scale it to the tile so the video stays centred */
+const fitPlayer = new ResizeObserver(es => es.forEach(e => e.target.style.setProperty("--s", e.contentRect.width / 360)));
+function openCategory(cat, focusId) {
+  const items = SITE.projects.filter(p => p.category === cat), meta = (SITE.categories || {})[cat] || {};
+  frame.src = "about:blank"; $("#mfwrap").hidden = true; $("#mback").hidden = true;
+  $("#mhead").hidden = false; mlist.hidden = false; mlist.innerHTML = "";
+  $("#mtitle").textContent = `${items.length} video${items.length > 1 ? "s" : ""}`;
+  $("#mcat").textContent = cat; $("#mdesc").textContent = meta.desc || "";
+  items.forEach(p => {
+    const t = el("div", "tile" + (p.driveId === focusId ? " focus" : ""),
+      `<div class="vwrap"><iframe loading="lazy" src="https://drive.google.com/file/d/${esc(p.driveId)}/preview" allow="autoplay; fullscreen" allowfullscreen title="${esc(p.title)}"></iframe><div class="shield" aria-hidden="true"></div></div>
+       <div class="t"><b>${esc(p.title)}</b></div>`);
+    t.id = "tile-" + p.driveId; mlist.append(t); fitPlayer.observe(t.querySelector(".vwrap"));
+  });
+  modal.classList.add("open"); mlist.scrollTop = 0;
+  if (focusId) requestAnimationFrame(() => document.getElementById("tile-" + focusId)?.scrollIntoView({ block: "nearest" }));
+}
+$("#mback").onclick = () => openCategory($("#mback").dataset.cat);
+function openItem(p, fromCat) {
+  mlist.hidden = true; mlist.innerHTML = ""; $("#mhead").hidden = true; $("#mfwrap").hidden = false;
+  $("#mback").hidden = !fromCat; if (fromCat) $("#mback").dataset.cat = fromCat;
+  frame.src = p.driveId ? `https://drive.google.com/file/d/${p.driveId}/preview`
+                        : `https://drive.google.com/embeddedfolderview?id=${p.folderId || SITE.driveFolder}#grid`;
+  $("#mtitle").textContent = p.title; modal.classList.add("open");
+}
+function closeModal() { modal.classList.remove("open"); frame.src = "about:blank"; mlist.innerHTML = ""; }
+$("#mclose").onclick = closeModal;
+modal.onclick = e => { if (e.target === modal) closeModal(); };
+addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+
+/* work grid + filters */
+const cats = ["All Projects", ...new Set(SITE.projects.map(p => p.category))];
+let active = cats[0];
+function drawWork() {
+  const f = $("#filters"); f.innerHTML = "";
+  cats.forEach(c => { const b = el("button", c === active ? "on" : "", esc(c)); b.onclick = () => { active = c; drawWork(); }; f.append(b); });
+  const g = $("#workGrid"); g.innerHTML = "";
+  if (active === cats[0]) {
+    cats.slice(1).forEach(cat => {
+      const items = SITE.projects.filter(p => p.category === cat), meta = (SITE.categories || {})[cat] || {};
+      const card = el("button", "card proj",
+        `<div class="thumb">${thumbHTML(items[0].driveId)}<span class="count">${items.length} video${items.length > 1 ? "s" : ""}</span></div>
+         <div class="body"><div class="cat">Category</div><h3>${esc(cat)}</h3><p>${esc(meta.desc || "")}</p>
+         <div class="tags">${items.slice(0, 3).map(p => `<span>${esc(p.title)}</span>`).join("")}${items.length > 3 ? `<span>+${items.length - 3} more</span>` : ""}</div><div class="view">View Project →</div></div>`);
+      card.onclick = () => openCategory(cat); g.append(card);
+    });
+    return;
+  }
+  SITE.projects.filter(p => p.category === active).forEach(p => {
+    const src = p.thumb || (p.driveId ? `https://drive.google.com/thumbnail?id=${p.driveId}&sz=w800` : "");
+    const n = SITE.projects.filter(x => x.category === p.category).length;
+    const card = el("button", "card proj",
+      `<div class="thumb">${src ? `<div class="bg" style="background-image:url('${esc(src)}')"></div><img class="v" loading="lazy" src="${esc(src)}" alt="" onerror="this.parentNode.innerHTML=''">` : ""}</div>
+       <div class="body"><div class="cat">${esc(p.category)}</div><h3>${esc(p.title)}</h3><p>${esc(p.desc)}</p>
+       <div class="tags">${(p.tags || []).map(t => `<span>${esc(t)}</span>`).join("")}</div><div class="view">View Project →</div></div>`);
+    card.onclick = () => openCategory(p.category, p.driveId); g.append(card);
+  });
+}
+drawWork();
+
+/* results */
+if (SITE.results.length) {
+  $("#results").hidden = false;
+  SITE.results.forEach(r => $("#resultsGrid").append(el("div", "card res",
+    `${r.driveId ? `<div class="vid"><iframe loading="lazy" src="https://drive.google.com/file/d/${esc(r.driveId)}/preview" allow="autoplay; fullscreen" allowfullscreen></iframe><div class="shield" aria-hidden="true"></div></div>` : ""}
+     <div class="meta"><div class="cat">Ad performance</div><h3>${esc(r.title)}</h3><p>${esc(r.type || "")}</p></div>
+     ${r.image ? `<img class="shot" loading="lazy" src="${esc(r.image)}" alt="${esc(r.title)} ad performance metrics">` : ""}`)));
+}
+
+/* lists */
+SITE.services.forEach(([t, d]) => $("#servicesGrid").append(el("div", "card", `<h3>${esc(t)}</h3><p>${esc(d)}</p><a href="#contact">Learn More →</a>`)));
+SITE.aboutChecks.forEach(t => $("#aboutChecks").append(el("li", "", esc(t))));
+SITE.whyChecks.forEach(t => $("#whyChecks").append(el("li", "", esc(t))));
+SITE.skills.forEach(t => $("#pills").append(el("span", "pill", esc(t))));
+SITE.tools.forEach(([c, list]) => $("#tools").append(el("div", "card",
+  `<small>Category</small><h4>${esc(c)}</h4><div class="chips">${list.map(([n, b, col, fg]) => `<span class="chip"><i style="background:${esc(col)};color:${esc(fg || "#fff")}">${esc(b)}</i>${esc(n)}</span>`).join("")}</div>`)));
+SITE.experience.forEach(([t, d], i) => $("#exp").append(el("div", "card", `<div class="num">0${i + 1}</div><h3>${esc(t)}</h3><p>${esc(d)}</p>`)));
+SITE.faq.forEach(([q, a], i) => { const d = el("details", "", `<summary>${esc(q)}</summary><p>${esc(a)}</p>`); if (!i) d.open = true; $("#faqList").append(d); });
+SITE.services.forEach(([t]) => $("#ptype").append(new Option(t)));
+$("#ptype").append(new Option("Other"));
+for (let i = 0; i < 46; i++) { const b = el("i"); b.style.height = 18 + Math.abs(Math.sin(i * .55)) * 55 + "%"; b.style.animationDelay = -i * .07 + "s"; $("#screen").append(b); }
+
+/* contact */
+const reach = $("#reach");
+if (SITE.email) { const a = el("a", "btn", "✉ " + esc(SITE.email)); a.href = "mailto:" + SITE.email; reach.append(a); }
+if (SITE.whatsapp) { const a = el("a", "btn", "WhatsApp"); a.href = "https://wa.me/" + SITE.whatsapp; a.target = "_blank"; a.rel = "noopener"; reach.append(a); }
+$("#send").textContent = SITE.whatsapp ? "Send via WhatsApp" : "Send Message";
+$("#form").onsubmit = e => {
+  e.preventDefault();
+  const lines = [...new FormData(e.target)].filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`).join("\n");
+  const text = encodeURIComponent("New project enquiry\n\n" + lines);
+  if (SITE.whatsapp) window.open(`https://wa.me/${SITE.whatsapp}?text=${text}`, "_blank", "noopener");
+  else if (SITE.email) location.href = `mailto:${SITE.email}?subject=${encodeURIComponent("New project enquiry")}&body=${text}`;
+  else $("#send").textContent = "Add your email or WhatsApp in the SITE block";
+};
+
+/* nav + reveal */
+$("#burger").onclick = () => $("#links").classList.toggle("open");
+$("#links").onclick = () => $("#links").classList.remove("open");
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .08 });
+document.querySelectorAll(".reveal").forEach(n => io.observe(n));
+</script>
+</body>
+</html>
