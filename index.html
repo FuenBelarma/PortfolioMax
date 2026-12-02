@@ -3,807 +3,590 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Portfolio | AI Video Editor and VSL Creative Specialist</title>
-<meta name="description" content="AI UGC, VSL creatives, 3D animated ads and Claude-powered creative workflows for DTC and e-commerce brands.">
+<title>Fuen Belarma Studio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@600;700;800&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Playfair+Display:ital,wght@1,900&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{
-  --bg:#0b0913; --panel:#15131d; --panel2:#191721; --line:rgba(241,238,251,.09);
-  --text:#f1eefb; --muted:#c8c5d1; --dim:#8a8696;
-  --blue:#b9a3fe; --violet:#9b7bff; --pink:#d9b8ff;
-  --grad:linear-gradient(90deg,#b9a3fe,#b9a3fe);
-  --r:22px; --wrap:1120px;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-[hidden]{display:none!important}
-html{scroll-behavior:smooth;scroll-padding-top:84px}
-body{background:var(--bg);color:var(--text);font:16px/1.6 "Hanken Grotesk",Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
-  background:radial-gradient(1100px 160px at 78% 22%,rgba(155,123,255,.30),transparent 70%),
-             radial-gradient(500px 90px at 92% 15%,rgba(214,200,255,.22),transparent 70%),
-             radial-gradient(900px 600px at 10% 110%,rgba(155,123,255,.08),transparent 70%);
-  transform:rotate(-14deg) scale(1.3);transform-origin:70% 20%}
-a{color:inherit;text-decoration:none}
+/* VOICE  occasion: a studio showreel site, confident and cinematic
+   IDEA   a post-production studio's reel: black screens, cut-in titles, gold slate marks
+   PICTURE the ads themselves, as masked type, film strips and full-bleed reels
+   COLOUR black and white fields, one champagne gold #d9c195 for what matters
+   TYPE   Archivo at full width (wide display) + Hanken Grotesk for text
+   LAYOUT black intro and reel, name over a frame, white statement, black proof and work, gold tool band, black contact */
+:root{color-scheme:dark;--gold:#d9c195;--gold2:#c9ad79;--ink:#0a0a0a;--paper:#fff;--mute:#8d8d8d;--line:rgba(255,255,255,.16)}
+*{box-sizing:border-box;min-width:0}
+html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:#000;color:#fff;font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}
-h1,h2,h3,h4{font-family:Archivo,Inter,sans-serif;font-weight:800;line-height:1.05;letter-spacing:-.025em}
-h2{font-size:clamp(32px,4.6vw,50px);font-weight:700;text-wrap:balance}
-h3{font-size:19px;font-weight:600}
-.g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.wrap{width:min(var(--wrap),100% - 40px);margin-inline:auto}
-section{padding:92px 0}
-.eyebrow{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--blue);font-weight:600;margin-bottom:14px}
-.lead{color:var(--muted);font-size:17px;max-width:660px}
-.center{text-align:center}.center .lead{margin-inline:auto}
-.head{margin-bottom:44px}.head h2{margin-bottom:16px}
-.card{background:linear-gradient(180deg,rgb(25,23,33),rgb(16,14,24));border:1px solid var(--line);border-radius:var(--r);padding:26px}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:600;font-size:14px;border:1px solid var(--line);background:rgba(255,255,255,.03);cursor:pointer;color:var(--text);transition:.2s;font-family:inherit}
-.btn:hover{border-color:rgba(185,163,254,.45);transform:translateY(-1px)}
-.btn.primary{background:#f1eefb;color:#0b0913;border-color:transparent;box-shadow:0 10px 30px -12px rgba(155,123,255,.6)}
-.btn.primary:hover{background:#fff}
-.pill{display:inline-block;padding:7px 15px;border:1px solid var(--line);border-radius:999px;font-size:13px;color:#d6d3df;background:rgba(255,255,255,.03)}
-.checks{list-style:none;display:grid;gap:12px}
-.checks li{position:relative;padding-left:28px;color:#d6d3df;font-size:14.5px}
-.checks li::before{content:"";position:absolute;left:4px;top:6px;width:9px;height:5px;border-left:2px solid var(--blue);border-bottom:2px solid var(--blue);transform:rotate(-45deg)}
-
+a{color:inherit}
+.w{font-family:"Archivo",system-ui,sans-serif;font-stretch:125%;font-variation-settings:"wdth" 125;letter-spacing:-.01em}
+.wrap{width:min(1240px,100% - 2*max(5vw,16px));margin-inline:auto}
+.gold{color:var(--gold)}
 /* nav */
-header{position:fixed;inset:0 0 auto 0;z-index:50;backdrop-filter:blur(14px);background:rgba(11,9,19,.72);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;justify-content:space-between;height:68px;gap:20px}
-.logo{display:flex;align-items:center;gap:10px;font-family:Archivo,Inter,system-ui,sans-serif;font-weight:700;font-size:18px}
-.mark{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:12px;font-weight:700;background:linear-gradient(135deg,#1d1a2b,#2a2240);border:1px solid var(--line);box-shadow:0 0 22px rgba(155,123,255,.45)}
-.mark span{background:linear-gradient(90deg,#d6c8ff,#b9a3fe);-webkit-background-clip:text;background-clip:text;color:transparent}
-.links{display:flex;gap:26px;font-size:14px;color:var(--muted)}
-.links a:hover{color:var(--text)}
-#burger{display:none;background:none;border:1px solid var(--line);color:var(--text);border-radius:10px;width:40px;height:40px;font-size:18px;cursor:pointer}
-
-/* hero */
-.hero{padding:150px 0 80px}
-.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:52px;align-items:center}
-.hero h1{font-size:clamp(38px,5.4vw,62px);font-weight:700;margin:16px 0 22px;text-wrap:balance}
-.hero p{color:var(--muted);font-size:17px;max-width:560px}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin:30px 0 26px}
-.ticker{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
-.ticker b{color:var(--blue);margin:0 10px;font-weight:400}
-.hero{position:relative;overflow:hidden}
-.hero-bg{position:absolute;inset:0;z-index:-1;pointer-events:none}
-.hero-bg span{position:absolute;width:26%;aspect-ratio:9/14;border-radius:26px;background-size:cover;background-position:center;opacity:.13;filter:blur(3px) saturate(.6);border:1px solid var(--line)}
-.hero-bg span:nth-child(1){left:-6%;top:22%;rotate:-6deg}
-.hero-bg span:nth-child(2){right:-5%;top:12%;rotate:5deg}
-.hero-bg span:nth-child(3){right:18%;bottom:-18%;rotate:-3deg;opacity:.08}
-.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 18%,rgba(11,9,19,.55) 55%,rgba(11,9,19,.35))}
-.pill-eyebrow{display:inline-flex;align-items:center;gap:9px;padding:7px 15px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.03);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#d6d3df;font-weight:600}
-.pill-eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--blue);box-shadow:0 0 10px var(--blue)}
-.claude-card{display:flex;align-items:center;gap:16px;margin-top:26px;max-width:560px;padding:16px 20px;border-radius:18px;border:1px solid rgba(185,163,254,.45);background:linear-gradient(120deg,rgba(40,34,64,.45),rgba(30,26,46,.3));transition:.25s}
-.claude-card:hover{border-color:rgba(155,92,246,.8);box-shadow:0 14px 40px -18px rgba(155,123,255,.8);transform:translateY(-2px)}
-.claude-card .ico{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(11,9,19,.7);border:1px solid var(--line);color:#ece9f7}
-.claude-card b{display:block;font-family:Archivo,Inter,sans-serif;font-size:17px}
-.claude-card small{display:block;color:var(--muted);font-size:13.5px;margin-top:3px;line-height:1.45}
-.claude-card .arr{margin-left:auto;color:var(--blue);font-size:20px;transition:.25s}
-.claude-card:hover .arr{translate:4px 0}
-.btn.outline{border-color:rgba(185,163,254,.55);background:rgba(40,34,64,.35)}
-.collage{perspective:1100px}
-.frame{position:relative;aspect-ratio:4/5;border-radius:28px;border:1px solid rgba(185,163,254,.22);background:radial-gradient(90% 60% at 50% 30%,#1d1a2b,#0b0913 70%);overflow:hidden;transform-style:preserve-3d;transition:transform .25s ease-out;box-shadow:0 40px 100px -40px rgba(110,80,255,.55)}
-.face{position:absolute;left:19%;top:6%;width:62%;aspect-ratio:1;object-fit:cover;-webkit-mask-image:radial-gradient(closest-side,#000 62%,transparent);mask-image:radial-gradient(closest-side,#000 62%,transparent);filter:saturate(1.05);transition:translate .25s ease-out}
-.frame::before{content:"";position:absolute;left:25%;top:14%;width:50%;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,rgba(155,92,246,.45),transparent);filter:blur(10px)}
-.fc{position:absolute;z-index:3;border-radius:16px;overflow:hidden;cursor:pointer;border:1px solid rgba(170,150,255,.45);background:linear-gradient(160deg,#24203a,#2a2240 60%,#2a2240);box-shadow:0 20px 50px -18px rgba(120,80,255,.8),inset 0 0 0 1px rgba(255,255,255,.04);transition:scale .25s,box-shadow .25s,translate .25s ease-out;animation:float 6s ease-in-out infinite;padding:0;font:inherit;color:inherit}
-.fc img{width:100%;height:100%;object-fit:cover;display:block}
-.fc b{position:absolute;left:8px;top:8px;z-index:2;padding:4px 9px;border-radius:999px;background:rgba(11,9,19,.78);border:1px solid rgba(170,150,255,.4);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
-.fc::after{content:"";position:absolute;left:50%;top:50%;width:38px;height:38px;margin:-19px;border-radius:50%;background:rgba(11,9,19,.6) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M9 6v12l10-6z'/%3E%3C/svg%3E") center/18px no-repeat;border:1px solid rgba(255,255,255,.35);opacity:0;transition:.25s}
-.fc:hover{scale:1.07;z-index:5;box-shadow:0 26px 60px -16px rgba(155,92,246,.95)}
-.fc:hover::after,.fc:focus-visible::after{opacity:1}
-.fc:nth-child(1){left:4%;top:5%;width:33%;aspect-ratio:4/4.2;rotate:-5deg}
-.fc:nth-child(2){right:4%;top:4%;width:29%;aspect-ratio:4/4.8;rotate:5deg;animation-delay:-1.5s}
-.fc:nth-child(3){left:3%;top:42%;width:34%;aspect-ratio:4/3.5;rotate:-3deg;animation-delay:-3s}
-.fc:nth-child(4){right:3%;top:42%;width:28%;aspect-ratio:4/4.6;rotate:4deg;animation-delay:-4.5s}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
-.sell{position:absolute;left:0;right:0;bottom:0;z-index:4;padding:60px 18px 18px;text-align:center;background:linear-gradient(180deg,transparent,rgba(11,9,19,.88) 38%,#03040f)}
-.sell small{display:block;font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:#c8c5d1}
-.sell strong{display:block;font-family:Anton,Archivo,Impact,sans-serif;font-weight:400;font-size:clamp(30px,4.2vw,56px);line-height:1.02;text-transform:uppercase;letter-spacing:.005em;background:linear-gradient(180deg,#fff,#a19dad);-webkit-background-clip:text;background-clip:text;color:transparent;margin:4px 0 12px}
-.sell strong em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text}
-.sell-row{display:flex;justify-content:center;flex-wrap:wrap;gap:6px}
-.sell-row button{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:#c8c5d1;font:600 10px "Hanken Grotesk",Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;transition:.2s}
-.sell-row button:hover{border-color:rgba(155,92,246,.7);color:#fff}
-.sell-row svg{width:13px;height:13px;color:var(--violet)}
-.sell-tag{margin-top:10px;font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--dim)}
-
-/* claude */
-.three{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.tag{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--violet);display:block;margin-bottom:10px}
-.card p{color:var(--muted);font-size:14.5px;margin-top:10px}
-.term{margin-top:22px;font:13.5px/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;padding:0;overflow:hidden}
-.term-bar{display:flex;align-items:center;gap:7px;padding:12px 18px;border-bottom:1px solid var(--line);color:var(--dim);font-size:12px}
-.term-bar i{width:10px;height:10px;border-radius:50%;background:#2a2733}
-.term-body{padding:20px 22px;color:#d6d3df}
-.term-body .cmd{color:var(--text)}.term-body .cmd b{color:var(--blue)}
-.term-body ul{list-style:none;margin:10px 0}
-.term-body li::before{content:"✓ ";color:#5ee0a0}
-.term-body small{color:var(--dim)}
-.note{font-size:12.5px;color:var(--dim);margin-top:10px}
-
-/* results */
-.results{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
-.res{padding:0;overflow:hidden}
-.res .vid{position:relative;aspect-ratio:9/12;background:#000}
-.res iframe{width:100%;height:100%;border:0}
-.res .meta{padding:20px 22px 6px}
-.res .shot{width:calc(100% - 28px);margin:10px 14px 16px;border-radius:14px}
-
+nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px max(5vw,16px);mix-blend-mode:difference;color:#fff}
+.logo{font:italic 900 38px/1 "Playfair Display",Georgia,serif;letter-spacing:-.04em;text-decoration:none;display:inline-block}
+nav ul{display:flex;flex-wrap:wrap;gap:clamp(14px,3.4vw,52px);list-style:none;margin:0;padding:0}
+nav ul a{font:600 12px/1 "Archivo";font-stretch:125%;text-transform:uppercase;text-decoration:none;padding:10px 0;display:inline-block}
+nav ul a:hover{text-decoration:underline;text-underline-offset:5px}
+/* intro */
+#intro{height:320vh;position:relative}
+#reel{position:absolute;top:220vh}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#000}
+.film{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.film .row{display:flex;gap:12px;width:max-content;will-change:transform}
+.film img,.film .ph{width:max(clamp(150px,17vw,250px),28.2vh);aspect-ratio:9/16;object-fit:cover;border-radius:4px;flex:none}
+.shade{position:absolute;inset:0;background:#000;opacity:0}
+.cut{position:absolute;inset:0;background:#000;mix-blend-mode:multiply;display:grid;place-items:center}
+.mono{font:italic 900 clamp(200px,40vw,620px)/.9 "Playfair Display",Georgia,serif;letter-spacing:0;color:#fff;position:relative;transform:rotate(-6deg);transform-origin:62% 60%;padding:0 .14em .08em .06em;user-select:none}
+.bl{display:inline-block;width:0;height:0}
+.stack{font:600 15px/1.08 "Archivo";font-stretch:125%;text-transform:uppercase;color:var(--gold)}
+.stack small{display:block;font-size:9px;color:#fff;margin-bottom:4px}
+#tag{position:absolute;left:50%;bottom:12%;margin:0;transform:translateX(-10%)}
+.hint{position:absolute;bottom:22px;left:50%;translate:-50% 0;font-size:13px;color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:8px}
+.hint i{width:1px;height:34px;background:linear-gradient(var(--gold),transparent);animation:drip 1.8s infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.cap{position:absolute;inset:auto 0 0;padding:0 max(5vw,16px) clamp(36px,7vw,90px);display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:24px;opacity:0;pointer-events:none}
+.cap h2{font:500 clamp(34px,5.6vw,84px)/1 "Archivo";font-stretch:125%;letter-spacing:-.03em;margin:0;max-width:13ch}
+.cap p{max-width:36ch;margin:12px 0 0;color:#d8d8d8}
+/* circle button */
+.go{width:76px;height:76px;border-radius:50%;background:var(--gold);color:#000;display:grid;place-items:center;text-decoration:none;flex:none;border:0;cursor:pointer;transition:transform .35s cubic-bezier(.2,.8,.2,1),background .3s}
+.go:hover,.go:focus-visible{transform:scale(1.12);background:#fff}
+.go svg{width:22px;height:22px}
+.go.sm{width:50px;height:50px}
+/* name over frame */
+#name{position:relative;overflow:hidden;padding:clamp(80px,12vw,180px) max(5vw,16px)}
+.frame{width:min(58vw,840px);aspect-ratio:16/10;display:grid;grid-template-columns:repeat(3,1fr);gap:0;overflow:hidden;margin-left:clamp(0px,7vw,140px);filter:grayscale(1) contrast(1.08)}
+.frame img{width:100%;height:100%;object-fit:cover;transition:opacity .8s}
+.big{position:absolute;top:50%;left:clamp(16px,21vw,330px);translate:0 -50%;margin:0;font:600 clamp(54px,10.6vw,176px)/.92 "Archivo";font-stretch:125%;letter-spacing:-.04em;text-transform:uppercase;pointer-events:none}
+.big span{display:block}
+.big span:nth-child(2){margin-left:-.35em}
+.big span:nth-child(3){color:var(--gold)}
+.big b{color:var(--gold);font-weight:inherit}
+/* white */
+.white{background:var(--paper);color:var(--ink)}
+#studio{padding:clamp(80px,12vw,170px) 0 40px}
+.lead{display:grid;grid-template-columns:clamp(60px,10vw,150px) minmax(0,1fr);gap:clamp(16px,2.4vw,30px);align-items:start}
+.arrow{height:1px;background:currentColor;position:relative;margin-top:.62em}
+.arrow::after{content:"";position:absolute;right:0;top:-4px;width:8px;height:8px;border-top:1px solid;border-right:1px solid;transform:rotate(45deg)}
+.lead p{margin:0;font:500 clamp(26px,3.6vw,52px)/1.32 "Archivo";font-stretch:125%;letter-spacing:-.02em;max-width:24ch}
+.lead p .wd{color:#c9c9c9;transition:color .35s}
+.lead p .wd.on{color:var(--ink)}
+.lead p .wd.g.on{color:var(--gold2)}
+.slab{position:relative;overflow:hidden;margin-top:clamp(70px,10vw,150px);padding-bottom:clamp(60px,8vw,120px)}
+.slab .inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,96px);align-items:start}
+.card{aspect-ratio:3/4;max-width:500px;justify-self:end;width:100%;position:relative;overflow:hidden;background:#111}
+.card img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;transition:opacity .8s}
+.card em{position:absolute;right:16px;bottom:12px;font:500 15px "Archivo";font-stretch:125%;color:#fff;font-style:normal;opacity:.8;z-index:2}
+.caps{font:800 15px/1.4 "Hanken Grotesk";text-transform:uppercase;max-width:30ch;margin:clamp(20px,5vw,80px) 0 34px}
+.mq{position:absolute;left:0;right:0;top:58%;white-space:nowrap;font:400 clamp(70px,11vw,170px)/1 "Archivo";font-stretch:125%;letter-spacing:-.04em;color:#fff;mix-blend-mode:difference;pointer-events:none;will-change:transform}
+/* section heads */
+.head{display:flex;flex-wrap:wrap;align-items:center;gap:22px 30px;margin-bottom:clamp(40px,6vw,80px)}
+.head .arrow{width:clamp(60px,8vw,110px);margin-top:0;color:#fff}
+.head h2{margin:0;font:400 clamp(30px,4vw,56px)/1.05 "Archivo";font-stretch:125%;letter-spacing:-.03em;color:var(--gold)}
+.head p{flex-basis:100%;margin:0;max-width:56ch;color:#c4c4c4;padding-left:calc(clamp(60px,8vw,110px) + 30px)}
+.white .head .arrow{color:var(--ink)}
+.white .head p{color:#555}
+.white .head h2{color:var(--ink)}
+/* proof */
+#proof{padding:clamp(80px,10vw,150px) 0}
+.res{display:grid;grid-template-columns:minmax(130px,200px) minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,3.6vw,56px);padding:clamp(28px,4vw,52px) 0;border-top:1px solid var(--line);align-items:start}
+.res:last-child{border-bottom:1px solid var(--line)}
+.res .th{aspect-ratio:9/16;overflow:hidden;border-radius:4px;position:relative}
+.res .th img{width:100%;height:100%;object-fit:cover}
+.res small{display:block;color:var(--gold);font:600 12px "Archivo";font-stretch:125%;text-transform:uppercase;margin-bottom:12px}
+.res h3{margin:0 0 6px;font:500 clamp(22px,2.4vw,34px)/1.1 "Archivo";font-stretch:125%;letter-spacing:-.02em}
+.res q{display:block;font-size:20px;color:#fff;margin:14px 0;font-style:italic}
+.res .why{color:#bdbdbd;margin:0;max-width:52ch}
+.kpi{font:600 clamp(40px,5vw,72px)/1 "Archivo";font-stretch:125%;letter-spacing:-.04em;color:var(--gold);white-space:nowrap}
+.kpi+span{display:block;color:#bdbdbd;margin:6px 0 20px}
+.mets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;border-top:1px solid var(--line);padding-top:16px}
+.mets b{display:block;font:600 20px "Archivo";font-stretch:110%;white-space:nowrap}
+.mets span{font-size:13px;color:#a5a5a5}
+.rcpt{margin-top:20px;display:flex;align-items:center;gap:12px;background:none;border:1px solid var(--line);color:#fff;border-radius:40px;padding:6px 18px 6px 6px;cursor:pointer;font:500 14px "Hanken Grotesk";min-height:44px}
+.rcpt img{width:52px;height:34px;object-fit:cover;border-radius:20px}
+.rcpt:hover{border-color:var(--gold)}
 /* work */
-.filters{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:34px}
-.filters button{font:inherit;font-size:13.5px;padding:9px 18px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--muted);cursor:pointer}
-.filters button.on{background:#f1eefb;color:#0b0913;border-color:transparent}
-.work{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:20px}
-.proj{padding:0;overflow:hidden;cursor:pointer;transition:.25s;text-align:left;color:inherit;font:inherit;display:block;width:100%}
-.proj:hover{transform:translateY(-4px);border-color:rgba(185,163,254,.45)}
-.thumb{position:relative;aspect-ratio:16/10;background:radial-gradient(120% 120% at 20% 0%,#24203a,#100e18 60%),#100e18;overflow:hidden}
-.thumb img{width:100%;height:100%;object-fit:cover}
-.thumb img.v{object-fit:contain;position:relative;z-index:1}
-.thumb .bg{position:absolute;inset:-20px;background-size:cover;background-position:center;filter:blur(18px) brightness(.55)}
-.thumb::after{content:"";position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px;border-radius:50%;background:rgba(11,9,19,.6) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M9 6v12l10-6z'/%3E%3C/svg%3E") center/26px no-repeat;border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(6px)}
-.proj .body{padding:20px 22px 22px}
-.cat{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--blue);margin-bottom:8px}
-.proj p{color:var(--muted);font-size:14px;margin:8px 0 14px}
-.tags{display:flex;flex-wrap:wrap;gap:6px}
-.tags span{font-size:11.5px;padding:4px 10px;border-radius:999px;background:rgba(185,163,254,.1);color:#d6d3df}
-.more{margin-top:34px;text-align:center}
-.view{margin-top:16px;font-size:13.5px;font-weight:600;color:var(--blue)}
-
-/* modal */
-#modal{position:fixed;inset:0;z-index:100;background:rgba(6,5,10,.86);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:20px}
-#modal.open{display:flex}
-.mbox{width:min(1120px,100%);height:min(90vh,900px);background:var(--panel);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
-.mtop{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;border-bottom:1px solid var(--line);font-weight:600;font-size:14px}
-.mtop button{background:none;border:0;color:var(--text);font-size:24px;cursor:pointer;line-height:1}
-.mfwrap{position:relative;flex:1;display:flex}
-.mbox iframe{flex:1;width:100%;border:0;background:#000}
-.mhead{padding:18px 22px 4px}
-.mhead h3{font-size:22px}
-.mhead p{color:var(--muted);font-size:14px;margin-top:4px}
-.mlist{flex:1;min-height:0;overflow:auto;padding:16px 22px 24px;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));grid-auto-rows:max-content;gap:16px;align-content:start}
-.tile{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--panel2);scroll-margin:16px}
-.tile.focus{border-color:rgba(155,92,246,.9);box-shadow:0 0 0 2px rgba(155,92,246,.45)}
-.vwrap{position:relative;aspect-ratio:9/16;overflow:hidden;background:#000}
-/* covers Google Drive's own pop-out button (top-right of its player) so visitors stay on the site */
-.shield{position:absolute;top:0;right:0;z-index:2;width:72px;height:72px}
-.vwrap .shield{width:calc(72px * var(--s,.6));height:calc(72px * var(--s,.6))}
-.vwrap iframe{position:absolute;left:0;top:0;width:360px;height:640px;border:0;transform-origin:0 0;transform:scale(var(--s,.6))}
-.tile .t{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 14px}
-.tile .t b{font-size:13.5px}
-.tile .t a{flex:none;font-size:12px;color:var(--blue);font-weight:600}
-.count{position:absolute;right:12px;top:12px;z-index:2;padding:5px 11px;border-radius:999px;background:rgba(11,9,19,.8);border:1px solid var(--line);font-size:12px;font-weight:600}
-
-/* services */
-.services{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
-.services a{display:inline-block;margin-top:16px;font-size:13.5px;color:var(--blue);font-weight:600}
-
-/* about */
-.about{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:start}
-.portrait{aspect-ratio:4/5;border-radius:26px;border:1px solid var(--line);overflow:hidden;background:radial-gradient(100% 80% at 50% 10%,#1d1a2b,#0b0913 70%);display:grid;place-items:center;color:var(--dim);font-size:13px;letter-spacing:.14em;text-transform:uppercase}
-.portrait img{width:100%;height:100%;object-fit:cover}
-.about p{color:var(--muted);margin-top:16px}
-.callout{margin:24px 0;padding:18px 20px;border-radius:16px;border:1px solid rgba(185,163,254,.4);background:rgba(40,34,64,.35);font-size:14.5px}
-.two{grid-template-columns:1fr 1fr}
-
-/* skills */
-.pills{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:900px;margin:0 auto 60px}
-.tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-top:28px}
-.tools small{font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--dim)}
-.tools h4{font-size:17px;margin:6px 0 16px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{display:inline-flex;align-items:center;gap:9px;padding:7px 12px 7px 8px;border:1px solid var(--line);border-radius:12px;font-size:13px;font-weight:600;background:rgba(255,255,255,.03)}
-.chip i{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-style:normal;font-size:10px;font-weight:700;color:#fff}
-
+#work{padding-top:clamp(70px,9vw,130px)}
+.cat{position:relative;display:grid;place-items:center;height:clamp(220px,32vh,340px);overflow:hidden;text-decoration:none;border:0;width:100%;background:#000;color:#fff;cursor:pointer;padding:0}
+.cat .strip{position:absolute;inset:0;display:flex;gap:6px;filter:brightness(.36) saturate(.8);transition:filter .5s,transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.cat .strip img,.cat .strip .ph{height:100%;aspect-ratio:9/16;object-fit:cover;flex:none}
+.cat:hover .strip,.cat:focus-visible .strip{filter:brightness(.6) saturate(1);transform:scale(1.04)}
+.cat .t{position:relative;text-align:center;display:grid;justify-items:center;gap:14px;padding:0 16px}
+.cat h3{margin:0;font:400 clamp(24px,3.4vw,44px)/1.1 "Archivo";font-stretch:125%;text-transform:uppercase;letter-spacing:-.02em;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:10px}
+.cat .n{width:34px;height:34px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;font:500 12px "Archivo";color:var(--gold)}
+.cat p{margin:0;max-width:44ch;color:#d2d2d2;font-size:15px}
+#lib{padding:clamp(70px,9vw,120px) 0}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:28px;scrollbar-width:thin}
+.tabs button{flex:none;min-height:44px;padding:0 18px;border-radius:40px;border:1px solid var(--line);background:none;color:#fff;font:500 14px "Hanken Grotesk";cursor:pointer;display:flex;align-items:center;gap:8px}
+.tabs button small{color:var(--mute);font-size:12px}
+.tabs button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#000}
+.tabs button[aria-pressed=true] small{color:#000}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(160px,calc(50% - 7px)),1fr));gap:14px}
+.tile{position:relative;aspect-ratio:9/16;overflow:hidden;border-radius:4px;background:#141414;text-decoration:none;color:#fff;display:block}
+.tile img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.tile:hover img{transform:scale(1.06)}
+.tile .c{position:absolute;inset:auto 0 0;padding:44px 12px 12px;background:linear-gradient(transparent,rgba(0,0,0,.85))}
+.tile .c small{display:block;color:var(--gold);font-size:12px}
+.tile .c b{font-weight:600;font-size:14px;line-height:1.25;display:block}
+.pl{position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.4);display:grid;place-items:center}
+.ph{background:radial-gradient(120% 80% at 30% 20%,#3a3226,#0d0d0d 70%);display:grid;place-items:center}
+.ph i{font:italic 900 46px "Playfair Display",Georgia,serif;color:var(--gold);opacity:.35}
+.more{margin-top:28px;min-height:48px;padding:0 26px;border-radius:40px;border:1px solid var(--gold);background:none;color:var(--gold);font:600 14px "Hanken Grotesk";cursor:pointer}
+.more:hover{background:var(--gold);color:#000}
 /* process */
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
-.num{font-family:Archivo,Inter,system-ui,sans-serif;font-size:34px;font-weight:700;color:var(--blue);margin-bottom:14px}
-.why{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:center}
-.why .checks{margin-top:26px}
-.live .top{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:18px}
-.live .top b{color:var(--blue);letter-spacing:0;text-transform:none;font-weight:500;font-size:12px}
-.live .top b::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--pink);margin-right:7px;animation:blink 1.2s infinite}
-@keyframes blink{50%{opacity:.25}}
-.screen{aspect-ratio:16/11;border-radius:16px;border:1px solid var(--line);background:radial-gradient(80% 80% at 50% 50%,#1d1a2b,#06050a 75%);display:flex;align-items:center;justify-content:center;gap:3px;overflow:hidden}
-.screen i{width:3px;border-radius:3px;background:var(--grad);animation:wave 1.4s ease-in-out infinite}
-@keyframes wave{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
-.tracks{display:grid;gap:8px;margin:16px 0}
-.tracks i{height:6px;border-radius:6px;background:rgba(255,255,255,.07);position:relative;overflow:hidden}
-.tracks i::after{content:"";position:absolute;inset:0;width:35%;background:var(--grad);opacity:.7;animation:slide 4s linear infinite}
-.tracks i:nth-child(2)::after{animation-delay:-1.3s;width:22%}.tracks i:nth-child(3)::after{animation-delay:-2.6s;width:48%}
-@keyframes slide{from{transform:translateX(-100%)}to{transform:translateX(300%)}}
-.time{text-align:right;font-family:Archivo,Inter,system-ui,sans-serif;font-weight:600;font-size:14px}
-
-/* experience */
-.exp{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-
+#process{padding:clamp(80px,10vw,150px) 0}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
+.step{border-top:1px solid #111;padding-top:22px}
+.step .k{font:500 clamp(46px,5vw,72px)/1 "Archivo";font-stretch:125%;color:var(--gold2);letter-spacing:-.04em}
+.step h3{font:600 19px/1.2 "Archivo";font-stretch:115%;margin:18px 0 10px}
+.step p{margin:0;color:#444}
+.step .tl{margin-top:14px;font-size:13px;font-weight:700;text-transform:uppercase;color:#111}
+.cta-row{display:flex;align-items:center;gap:18px;margin-top:clamp(40px,6vw,70px);font:500 18px "Archivo";font-stretch:115%}
+/* tools band */
+#tools{background:linear-gradient(115deg,#dcc69c 0%,#e8d6b2 40%,#d6bd8e 41%,#e3cfa7 70%,#d9c195 100%);color:#000;padding:clamp(40px,6vw,70px) 0;overflow:hidden}
+.tl-row{display:flex;gap:clamp(40px,6vw,90px);width:max-content;animation:slide 40s linear infinite;align-items:center}
+.tl-row span{font:800 clamp(20px,2.4vw,30px)/1 "Archivo";font-stretch:125%;letter-spacing:-.03em;white-space:nowrap}
+.tl-row span:nth-child(3n){font-style:italic;font-stretch:100%}
+.tl-row span:nth-child(4n){font-weight:500;text-transform:lowercase}
+@keyframes slide{to{transform:translateX(-50%)}}
+/* about */
+#about{padding:clamp(80px,10vw,150px) 0}
+.ab{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(30px,6vw,90px);align-items:center}
+.pic{position:relative}
+.pic img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 30%;filter:grayscale(1) contrast(1.05)}
+.pic .stack{position:absolute;left:-1px;bottom:-1px;background:#fff;padding:14px 18px 0 0;color:var(--gold2)}
+.pic .stack small{color:#000}
+.ab h2{margin:0 0 22px;font:500 clamp(34px,4.4vw,62px)/1.02 "Archivo";font-stretch:125%;letter-spacing:-.04em}
+.ab p{color:#333;font-size:17px;max-width:58ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.chips span{border:1px solid #d6d6d6;border-radius:30px;padding:7px 14px;font-size:14px}
 /* faq */
-.faq{max-width:780px;margin:0 auto;display:grid;gap:12px}
-details{border:1px solid var(--line);border-radius:16px;background:rgba(21,19,29,.85);padding:0 22px}
-summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:19px 0;font-weight:600;font-size:15.5px}
+#faq{padding:0 0 clamp(80px,10vw,150px)}
+.qa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(24px,4vw,60px)}
+details{border-top:1px solid #dcdcdc}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:20px 0;font:600 17px/1.3 "Archivo";font-stretch:110%;min-height:44px}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";flex:none;width:28px;height:28px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-weight:400;color:var(--muted)}
-details[open] summary::after{content:"–"}
-details p{color:var(--muted);font-size:14.5px;padding-bottom:20px}
-
+summary::after{content:"+";font:300 26px/1 "Archivo";color:var(--gold2);transition:transform .3s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:0 0 22px;color:#444;max-width:52ch}
 /* contact */
-.contact{display:grid;grid-template-columns:.85fr 1.15fr;gap:48px;padding:48px}
-.contact h2{margin-bottom:18px}
-.contact .lead{font-size:15.5px}
-.reach{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
-form{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-label{display:grid;gap:8px;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:600}
-label.full{grid-column:1/-1}
-label em{color:var(--pink);font-style:normal}
-input,select,textarea{font:15px "Hanken Grotesk",Inter,sans-serif;color:var(--text);background:#1c1a26;border:1px solid var(--line);border-radius:14px;padding:12px 14px;width:100%;letter-spacing:0;text-transform:none}
-input:focus,select:focus,textarea:focus{outline:2px solid rgba(185,163,254,.6);outline-offset:1px}
-textarea{min-height:120px;resize:vertical}
-form .btn{grid-column:1/-1;justify-content:center;padding:15px}
-
-footer{border-top:1px solid var(--line);padding:56px 0 34px;margin-top:40px}
-.foot{display:grid;grid-template-columns:1.4fr 1fr;gap:40px}
-.foot h3{font-size:22px;margin:16px 0 4px}
-.foot p{color:var(--muted);font-size:14px}
-.foot ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px 30px;font-size:14px;color:#d6d3df;margin-top:14px}
-.base{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;border-top:1px solid var(--line);margin-top:40px;padding-top:22px;font-size:12.5px;color:var(--muted)}
-
-.reveal{opacity:0;transform:translateY(18px);transition:.7s ease}
-.reveal.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
-@media (max-width:900px){
-  section{padding:68px 0}
-  .hero{padding-top:118px}
-  .hero-grid,.about,.why,.contact,.foot,.exp{grid-template-columns:1fr}
-  .collage{max-width:480px;width:100%;margin:0 auto}
-  .three{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}
-  .contact{padding:28px 22px}
-  .links{position:absolute;top:68px;left:0;right:0;flex-direction:column;gap:0;background:rgba(11,9,19,.97);border-bottom:1px solid var(--line);display:none}
-  .links.open{display:flex}.links a{padding:14px 20px;border-top:1px solid var(--line)}
-  #burger{display:block}.nav>.btn{display:none}
+#contact{padding:clamp(90px,11vw,160px) 0 40px}
+.ask{display:flex;flex-wrap:wrap;justify-content:space-between;gap:30px;align-items:start}
+.ask .lead p{color:#fff;max-width:none;font-size:clamp(32px,4.4vw,64px);line-height:1.12}
+.ask .lead .arrow{color:#fff}
+.ask u{color:var(--gold);text-decoration-thickness:1px;text-underline-offset:12px}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:clamp(50px,7vw,90px)}
+label{display:grid;gap:6px;font-size:13px;color:#bdbdbd}
+input,select,textarea{font:16px "Hanken Grotesk";color:#fff;background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,.3);padding:10px 0;min-height:44px;border-radius:0}
+select option{color:#000}
+textarea{resize:vertical;min-height:96px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.full{grid-column:1/-1}
+.send{display:flex;flex-wrap:wrap;align-items:center;gap:18px}
+.send p{margin:0;color:#a5a5a5;font-size:14px}
+#sent{display:none;grid-column:1/-1;border:1px solid var(--gold);padding:18px;border-radius:6px}
+#sent.on{display:block}
+#sent a,#sent button{color:var(--gold);background:none;border:1px solid var(--gold);border-radius:30px;padding:10px 16px;font:600 14px "Hanken Grotesk";cursor:pointer;text-decoration:none;display:inline-block;margin:10px 8px 0 0}
+footer{margin-top:clamp(80px,10vw,140px);display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:30px;align-items:end;font-size:13px;color:#cfcfcf}
+footer .logo{font-size:56px;color:#fff;margin-bottom:12px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+footer a{text-decoration:none}
+footer a:hover{color:var(--gold)}
+.copy{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:#777;font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+/* modal */
+#modal{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.9);display:none;place-items:center;padding:60px 16px 16px}
+#modal.on{display:grid}
+#modal .body{max-width:min(1000px,100%);max-height:100%;overflow:auto}
+#modal .vid{position:relative;width:min(400px,90vw);aspect-ratio:9/16;max-height:82svh}
+#modal .vid .shield{position:absolute;top:0;right:0;width:72px;height:72px;z-index:2} /* blocks Drive's pop-out button */
+#modal iframe{width:100%;height:100%;border:0;border-radius:6px}
+#modal .x{position:fixed;top:14px;right:16px;width:48px;height:48px;border-radius:50%;border:1px solid #fff;background:none;color:#fff;font-size:22px;cursor:pointer}
+/* responsive */
+@media(max-width:900px){
+ .res{grid-template-columns:minmax(110px,150px) minmax(0,1fr)}
+ .res .nums{grid-column:1/-1}
+ .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+ footer{grid-template-columns:repeat(2,minmax(0,1fr))}
+ footer>div:first-child{grid-column:1/-1}
 }
-@media (max-width:560px){.steps,.two,form{grid-template-columns:1fr}}
+@media(max-width:700px){
+ nav ul{gap:14px}
+ nav ul li:nth-child(n+4):not(:last-child){display:none}
+ .frame{width:100%;margin:0}
+ .big{left:16px;font-size:clamp(40px,13.4vw,90px)}
+ .slab .inner,.ab,.qa{grid-template-columns:minmax(0,1fr)}
+ .card{justify-self:start;max-width:380px}
+ .caps{margin-top:0}
+ .mq{top:auto;bottom:40px}
+ .head p{padding-left:0}
+ form{grid-template-columns:minmax(0,1fr)}
+ #tag{transform:none;left:auto;right:16px;bottom:90px}
+}
+@media(max-width:520px){
+ .res{grid-template-columns:minmax(0,1fr)}
+ .res .th{width:130px}
+ .steps{grid-template-columns:minmax(0,1fr)}
+ .lead{grid-template-columns:40px minmax(0,1fr)}
+ .logo{font-size:30px}
+}
+@media(prefers-reduced-motion:reduce){#intro{height:auto}.stage{position:relative}.cut,#tag,.hint{display:none}.shade{opacity:.6}.cap{opacity:1;pointer-events:auto}#reel{top:0}*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
+<nav aria-label="Main">
+ <a class="logo" href="#intro" aria-label="Fuen Belarma, home">fb.</a>
+ <ul>
+  <li><a href="#reel">Hooks</a></li>
+  <li><a href="#work">Work</a></li>
+  <li><a href="#proof">Proof</a></li>
+  <li><a href="#process">Process</a></li>
+  <li><a href="#about">About</a></li>
+  <li><a href="#contact">Contact</a></li>
+ </ul>
+</nav>
 
-<header><div class="wrap nav">
-  <a class="logo" href="#home"><span class="mark"><span data-f="initials"></span></span><span data-f="brand"></span></a>
-  <nav class="links" id="links">
-    <a href="#home">Home</a><a href="#work">Work</a><a href="#services">Services</a><a href="#claude">AI Workflows</a><a href="#about">About</a><a href="#process">Process</a><a href="#contact">Contact</a>
-  </nav>
-  <a class="btn primary" href="#contact">Let's Work Together</a>
-  <button id="burger" aria-label="Menu">☰</button>
-</div></header>
+<header id="intro">
+ <span id="reel"></span>
+ <div class="stage">
+  <div class="film" id="film" aria-hidden="true"><div class="row"></div><div class="row"></div></div>
+  <div class="shade" id="shade"></div>
+  <div class="cut" id="cut" aria-hidden="true"><div class="mono" id="mono"><span class="bl" id="bl"></span>fb</div></div>
+  <h1 class="stack" id="tag"><small>Fuen Belarma</small>AI video<br>ad<br>editor</h1>
+  <div class="hint" id="hint"><i></i>Scroll</div>
+  <div class="cap" id="cap">
+   <div>
+    <div class="stack"><small>The 3-second test</small>Every ad<br>wins or loses<br>in frame one</div>
+    <h2 style="margin-top:26px">Three seconds to earn the view.</h2>
+    <p>My hooks, one after another. If one stops you, it will stop your customers too.</p>
+   </div>
+   <a class="go" href="#work" aria-label="See the work"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 12h17M14 6l6 6-6 6"/></svg></a>
+  </div>
+ </div>
+</header>
 
-<main>
-<section class="hero" id="home">
-<div class="hero-bg" id="heroBg" aria-hidden="true"></div>
-<div class="wrap hero-grid">
+<section id="name" aria-label="Name">
+ <div class="frame" id="frame" aria-hidden="true"></div>
+ <p class="big w" aria-label="Fuen Belarma, AI video"><span><b>F</b>uen</span><span><b>B</b>elarma</span><span>AI video</span></p>
+</section>
+
+<section class="white" id="studio">
+ <div class="wrap">
+  <div class="lead"><span class="arrow"></span>
+   <p id="words"><strong>Fuen Belarma</strong> is an <g>AI video editor</g> building ads that get real spend behind them, specialised in <g>AI drama</g>, <g>Pixar-style 3D</g> and <g>claymation</g>, plus AI UGC, AI songs and VSLs for DTC and e-commerce brands.</p>
+  </div>
+ </div>
+ <div class="slab">
+  <div class="wrap inner">
+   <div class="card" id="card"><em id="cardn">AI Song</em></div>
+   <div>
+    <p class="caps">I take the brief, build the story with Claude, generate the shots and cut hook variations ready to test.</p>
+    <a class="go" href="#process" aria-label="See the process"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 12h17M14 6l6 6-6 6"/></svg></a>
+   </div>
+  </div>
+  <div class="mq" id="mq" aria-hidden="true">AI Drama . Pixar 3D . Claymation . AI UGC . AI Song . VSL . Skeleton . AI Drama . Pixar 3D . Claymation .</div>
+ </div>
+</section>
+
+<section id="proof">
+ <div class="wrap">
+  <div class="head"><span class="arrow"></span><h2>Numbers from live ad accounts</h2>
+   <p>Three hooks, broken down. Every figure comes straight from Meta Ads Manager; tap a receipt to see the screenshot.</p></div>
+  <div id="results"></div>
+ </div>
+</section>
+
+<section id="work">
+ <div class="wrap"><div class="head"><span class="arrow"></span><h2>The work</h2><a class="go sm" href="#lib" aria-label="Jump to the library"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 12h17M14 6l6 6-6 6"/></svg></a>
+  <p>Ad styles I produce. Pick one to open its ads in the library below.</p></div></div>
+ <div id="cats"></div>
+ <div id="lib"><div class="wrap">
+  <div class="tabs" id="tabs" role="toolbar" aria-label="Filter by style"></div>
+  <div class="grid" id="grid"></div>
+  <button class="more" id="more" type="button">Show all</button>
+ </div></div>
+</section>
+
+<section class="white" id="process">
+ <div class="wrap">
+  <div class="head"><span class="arrow"></span><h2>Brief in. Winning ads out.</h2>
+   <p>One workflow for every project, with Claude doing the heavy lifting on research, story and shot planning.</p></div>
+  <div class="steps">
+   <div class="step"><div class="k">.1</div><h3>Send the brief</h3><p>Drop the product, offer, audience and any reference ads you like. I confirm the angle and deadline the same day.</p><div class="tl">Slack · ClickUp</div></div>
+   <div class="step"><div class="k">.2</div><h3>Story and shots, built with Claude</h3><p>Custom Claude Skills tear down winning ads, write and rank the hooks, draft the script and turn it into a shot list with first-frame prompts.</p><div class="tl">Claude</div></div>
+   <div class="step"><div class="k">.3</div><h3>Generate the cast and world</h3><p>Consistent characters, voices and locations across every shot, checked frame by frame before anything goes into the edit.</p><div class="tl">Higgsfield · ElevenLabs</div></div>
+   <div class="step"><div class="k">.4</div><h3>Edit, then test hooks</h3><p>One master cut with captions and sound design, plus hook variations so you can test openings and scale the winner.</p><div class="tl">Premiere Pro</div></div>
+  </div>
+  <div class="cta-row"><a class="go sm" href="#contact" aria-label="Start a project"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 12h17M14 6l6 6-6 6"/></svg></a>Start a project</div>
+ </div>
+</section>
+
+<section id="tools" aria-label="Tools">
+ <div class="tl-row" id="tlrow"></div>
+</section>
+
+<section class="white" id="about">
+ <div class="wrap ab">
+  <div class="pic"><img src="t/me.webp" alt="Portrait of Fuen Belarma" width="800" height="800"><div class="stack"><small>Remote</small>AI video<br>ad editor</div></div>
   <div>
-    <div class="pill-eyebrow"><i></i><span data-f="role"></span></div>
-    <h1>I Build VSLs and AI Ads That <span class="g">Stop the Scroll and Scale.</span></h1>
-    <p>Hi, I'm <span data-f="name"></span>. I create VSL creatives, AI-powered UGC, AI drama, 3D animated ads, and short-form performance videos for DTC and e-commerce brands. I also build with Claude directly, turning ad research, scripting, and shot planning into repeatable workflows.</p>
-    <a class="claude-card" href="#claude">
-      <span class="ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9 16.5h6"/></svg></span>
-      <span><b>I Build <span class="g">Winning Ads</span> with <span class="g">Claude</span></b><small>Claude prompting · Custom Skills · brief-to-story workflows for faster, sharper creative</small></span>
-      <span class="arr">→</span>
-    </a>
-    <div class="cta">
-      <a class="btn primary" href="#work">View My Work →</a>
-      <a class="btn outline" href="#results">↗ See Ad Results</a>
-      <a class="btn" href="#contact">Let's Work Together</a>
-    </div>
-    <div class="ticker">VSL <b>•</b> AI UGC <b>•</b> AI Drama <b>•</b> 3D Animated Ads <b>•</b> Short-Form <b>•</b> E-commerce</div>
+   <h2>Hi, I'm Fuen.</h2>
+   <p>I'm an AI video editor focused on ads that get real spend behind them. Most of my work is AI drama, Pixar-style 3D, and Pixar mixed with realism, plus AI UGC, claymation, AI songs and VSLs.</p>
+   <p>I work from client briefs and reference ads, and I build with Claude directly: custom Skills turn research, scripting and shot planning into repeatable one-command workflows, so more time goes into the creative itself.</p>
+   <div class="chips" id="chips"></div>
   </div>
-  <div class="collage" id="collage">
-    <div class="frame" id="frame">
-      <img class="face" id="face" alt="">
-      <div id="heroCards"></div>
-      <div class="sell">
-        <small>I turn ideas &amp; products into</small>
-        <strong>Videos That <em>Sell</em></strong>
-        <div class="sell-row" id="sellRow"></div>
-        <div class="sell-tag">High-converting · Scroll-stopping · Performance-driven</div>
-      </div>
-    </div>
-  </div>
-</div></section>
+ </div>
+</section>
 
-<section id="claude"><div class="wrap">
-  <div class="head reveal">
-    <div class="eyebrow">Claude-Powered Workflows</div>
-    <h2>I Build <span class="g">Winning Ads</span> with <span class="g">Claude</span></h2>
-    <p class="lead">Beyond editing, I work with AI agents directly: prompting Claude in depth and packaging repeatable steps into custom Skills, so creative work starts from research instead of guesswork and gets delivered faster.</p>
-  </div>
-  <div class="three reveal">
-    <div class="card"><span class="tag">Strategy</span><h3>Reverse-Engineering Winning Ads</h3><p>I break down high-spend ads with a teardown framework covering hook, structure, pacing, and offer, then rebuild those proven patterns around your product.</p></div>
-    <div class="card"><span class="tag">Creative</span><h3>From Brief to Story and Shots</h3><p>A client brief goes in; an original story, script, and shot plan come out in the format that fits: UGC, AI drama, 3D animation, or talking head.</p></div>
-    <div class="card"><span class="tag">Speed</span><h3>Efficient Work, Faster Delivery</h3><p>Custom Skills turn hours of setup into a single command, so more time goes into the creative itself and you get polished work sooner.</p></div>
-  </div>
-  <div class="card term reveal">
-    <div class="term-bar"><i></i><i></i><i></i>&nbsp; claude · brief-to-story</div>
-    <div class="term-body">
-      <div class="cmd"><b>›</b> /skill brief-to-story</div>
-      <small>brief: client-brief.pdf · reference: winning-ad.mp4</small>
-      <ul>
-        <li>Reference ad torn down: hook, beats, pacing, offer</li>
-        <li>Hook candidates written and ranked</li>
-        <li>Original story and script drafted in the reference format</li>
-        <li>Shot list and first-frame prompts generated</li>
-        <li>Realism QA pass on every UGC shot</li>
-      </ul>
-      <small>skill run complete</small>
-    </div>
-  </div>
-  <p class="note">Example of how a Skill run looks. The actual steps depend on the project.</p>
-</div></section>
+<section class="white" id="faq">
+ <div class="wrap">
+  <div class="head"><span class="arrow"></span><h2>Questions</h2></div>
+  <div class="qa" id="qa"></div>
+ </div>
+</section>
 
-<section id="results" hidden><div class="wrap">
-  <div class="head reveal">
-    <div class="eyebrow">Performance Highlights</div>
-    <h2>Ads With <span class="g">Real Results</span></h2>
-    <p class="lead">Creatives backed by paid-ad performance data.</p>
+<section id="contact">
+ <div class="wrap">
+  <div class="ask">
+   <div class="lead"><span class="arrow"></span><p>Have a brief?<br>Let's make it<br><u>sell.</u></p></div>
+   <a class="go" href="#f-name" aria-label="Fill in the project form"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 12h17M14 6l6 6-6 6"/></svg></a>
   </div>
-  <div class="results" id="resultsGrid"></div>
-</div></section>
+  <form id="form" novalidate>
+   <label>Name<input id="f-name" name="name" autocomplete="name" required></label>
+   <label>Email<input id="f-email" name="email" type="email" autocomplete="email" required></label>
+   <label>Brand<input id="f-brand" name="brand"></label>
+   <label>Ad style<select id="f-style" name="style"><option value="">Select one</option></select></label>
+   <label>Budget<input id="f-budget" name="budget"></label>
+   <label>Deadline<input id="f-deadline" name="deadline"></label>
+   <label class="full">Brief or link<textarea id="f-brief" name="brief"></textarea></label>
+   <div class="send full"><button class="go" type="submit" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 12h17M14 6l6 6-6 6"/></svg></button><p>Builds an email to me with everything filled in.</p></div>
+   <div id="sent" role="status"></div>
+  </form>
+  <footer>
+   <div><a class="logo" href="#intro">fb.</a><div class="stack"><small>Fuen Belarma</small>AI video<br>ad<br>editor</div></div>
+   <ul><li><a href="mailto:belarmachristian@gmail.com">belarmachristian@gmail.com</a></li><li><a href="https://wa.me/639912243713" target="_blank" rel="noopener">WhatsApp +63 991 224 3713</a></li><li>Remote, worldwide</li></ul>
+   <ul><li><a href="#work">Work</a></li><li><a href="#proof">Proof</a></li><li><a href="#process">Process</a></li></ul>
+   <ul><li><a href="#about">About</a></li><li><a href="#faq">FAQ</a></li></ul>
+  </footer>
+  <div class="copy"><span>© <span id="yr">2026</span> Fuen Belarma</span><span>9:16 · Meta-ready</span></div>
+ </div>
+</section>
 
-<section id="work"><div class="wrap">
-  <div class="head center reveal">
-    <div class="eyebrow">Selected Work</div>
-    <h2>Selected <span class="g">Work</span></h2>
-    <p class="lead">A collection of VSL creatives, AI-powered ads, animated product videos, and short-form content made for brands and online audiences.</p>
-  </div>
-  <div class="filters" id="filters"></div>
-  <div class="work" id="workGrid"></div>
-</div></section>
-
-<section id="services"><div class="wrap">
-  <div class="head reveal">
-    <div class="eyebrow">Services</div>
-    <h2>What I Can <span class="g">Create for You</span></h2>
-    <p class="lead">From a raw brief to AI-powered campaigns, I make videos built to hold attention, communicate clearly, and sell the product.</p>
-  </div>
-  <div class="services reveal" id="servicesGrid"></div>
-</div></section>
-
-<section id="about"><div class="wrap about">
-  <div class="portrait reveal" id="portrait">Your photo here</div>
-  <div class="reveal">
-    <div class="eyebrow">About Me</div>
-    <h2>Creatives built to <span class="g">convert.</span></h2>
-    <p>Hi, I'm <span data-f="name"></span>, an AI video editor focused on VSLs and ad creatives made to perform with real spend behind them.</p>
-    <p>My work covers direct-response VSLs, AI-powered UGC, 3D animated ads, and short-form videos for DTC and e-commerce brands, usually starting from a client brief and a reference ad.</p>
-    <p>I combine editing, storytelling, AI generation, and direct-response structure to turn a brief into content that feels clear, modern, and ready for paid social.</p>
-    <div class="callout">I also build with AI directly: I prompt Claude for research, scripting, and production planning, and write custom Skills that turn repeatable steps into one-command workflows.</div>
-    <ul class="checks two" id="aboutChecks"></ul>
-  </div>
-</div></section>
-
-<section id="skills"><div class="wrap">
-  <div class="head center reveal"><div class="eyebrow">Skills &amp; Tools</div><h2>Creative <span class="g">Skills</span></h2></div>
-  <div class="pills reveal" id="pills"></div>
-  <div class="center reveal"><h3 style="font-size:26px">Tools I Work With</h3><p class="lead" style="font-size:14.5px;margin-top:8px">The creative apps and platforms I use to bring projects to life.</p></div>
-  <div class="tools reveal" id="tools"></div>
-</div></section>
-
-<section id="process"><div class="wrap">
-  <div class="head center reveal"><div class="eyebrow">Creative Process</div><h2>How I <span class="g">Work</span></h2></div>
-  <div class="steps reveal">
-    <div class="card"><div class="num">01</div><h3>Understand</h3><p>Review the brief, product, audience, platform, references, and the main objective.</p></div>
-    <div class="card"><div class="num">02</div><h3>Plan</h3><p>Lock the angle, hook, script, structure, shot list, and the assets required.</p></div>
-    <div class="card"><div class="num">03</div><h3>Create</h3><p>Generate and edit scenes, add voice, captions, sound design, and motion.</p></div>
-    <div class="card"><div class="num">04</div><h3>Refine</h3><p>Review, revise, tighten pacing, check consistency, and export for each platform.</p></div>
-  </div>
-</div></section>
-
-<section><div class="wrap why">
-  <div class="reveal">
-    <div class="eyebrow">Why Work With Me</div>
-    <h2>More Than Just <span class="g">Video Editing</span></h2>
-    <p class="lead" style="margin-top:16px">Every project combines creative editing, direct-response thinking, AI-assisted production, and platform-focused execution.</p>
-    <ul class="checks" id="whyChecks"></ul>
-  </div>
-  <div class="card live reveal">
-    <div class="top"><span>Live Edit</span><b>Rendering</b></div>
-    <div class="screen" id="screen"></div>
-    <div class="tracks"><i></i><i></i><i></i></div>
-    <div class="time">00:47 / 02:15</div>
-  </div>
-</div></section>
-
-<section><div class="wrap">
-  <div class="head center reveal">
-    <div class="eyebrow">Selected Experience</div>
-    <h2>Experience &amp; <span class="g">Creative Focus</span></h2>
-    <p class="lead">Hands-on work across direct-response video, AI-assisted production, and product advertising for digital platforms.</p>
-  </div>
-  <div class="exp reveal" id="exp"></div>
-</div></section>
-
-<section id="faq"><div class="wrap">
-  <div class="head center reveal"><div class="eyebrow">FAQ</div><h2>Frequently Asked <span class="g">Questions</span></h2></div>
-  <div class="faq reveal" id="faqList"></div>
-</div></section>
-
-<section id="contact"><div class="wrap">
-  <div class="card contact reveal">
-    <div>
-      <div class="eyebrow">Contact</div>
-      <h2>Have a Project <span class="g">in Mind?</span></h2>
-      <p class="lead">Tell me about your product, campaign, or video idea. Let's create something clear, engaging, and built for your audience.</p>
-      <div class="reach" id="reach"></div>
-    </div>
-    <form id="form">
-      <label>Name <em>*</em><input name="Name" required></label>
-      <label>Email <em>*</em><input name="Email" type="email" required></label>
-      <label>Company or Brand<input name="Company"></label>
-      <label>Project Type<select name="Project type" id="ptype"><option value="">Select an option</option></select></label>
-      <label>Estimated Budget<input name="Budget" placeholder="e.g. $1k–$3k"></label>
-      <label>Target Platform<input name="Platform" placeholder="TikTok, YouTube, Meta..."></label>
-      <label>Preferred Deadline<input name="Deadline" type="date"></label>
-      <label>File or Project Link<input name="Link" placeholder="Drive, Dropbox, Frame.io"></label>
-      <label class="full">Project Details <em>*</em><textarea name="Details" required placeholder="Tell me about the project, audience, references..."></textarea></label>
-      <button class="btn primary" id="send" type="submit">Send Message</button>
-    </form>
-  </div>
-</div></section>
-</main>
-
-<footer><div class="wrap">
-  <div class="foot">
-    <div>
-      <a class="logo" href="#home"><span class="mark"><span data-f="initials"></span></span><span data-f="brand"></span></a>
-      <h3 data-f="name"></h3><p data-f="roleLine"></p>
-    </div>
-    <div>
-      <div class="eyebrow" style="color:var(--muted)">Navigate</div>
-      <ul><li><a href="#work">Work</a></li><li><a href="#services">Services</a></li><li><a href="#about">About</a></li><li><a href="#process">Process</a></li><li><a href="#faq">FAQ</a></li><li><a href="#contact">Contact</a></li></ul>
-    </div>
-  </div>
-  <div class="base"><span>© <span id="yr"></span> <span data-f="name"></span>. All rights reserved.</span><span>Built with intention.</span></div>
-</div></footer>
-
-<div id="modal" role="dialog" aria-modal="true"><div class="mbox">
-  <div class="mtop"><span style="display:flex;gap:12px;align-items:center"><button id="mback" class="btn" style="padding:6px 12px;font-size:12.5px" hidden>← Back</button><span id="mtitle"></span></span><span style="display:flex;gap:14px;align-items:center"><button id="mclose" aria-label="Close">×</button></span></div>
-  <div id="mhead" class="mhead" hidden><h3 id="mcat"></h3><p id="mdesc"></p></div>
-  <div id="mlist" class="mlist"></div>
-  <div class="mfwrap" id="mfwrap"><iframe id="mframe" allow="autoplay; fullscreen" allowfullscreen></iframe><div class="shield" aria-hidden="true"></div></div>
-</div></div>
+<div id="modal" role="dialog" aria-modal="true" aria-label="Preview"><button class="x" id="mx" type="button" aria-label="Close">×</button><div class="body" id="mb"></div></div>
 
 <script>
-/* =====================================================================
-   EDIT THIS BLOCK — everything personal on the site comes from here.
-   ===================================================================== */
-const SITE = {
-  name: "Fuen Belarma",
-  brand: "FB.",
-  initials: "FB",
-  role: "AI Video Editor • VSL Creative Specialist",
-  roleLine: "AI Video Editor and VSL Creative Specialist",
-  email: "belarmachristian@gmail.com",
-  whatsapp: "639912243713",            // digits only with country code
-  photo: "images/me.jpg",
-  heroImage: "images/me.jpg",        // centre photo in the hero collage
-  /* Hero collage cards: [label, Drive video ID, icon (cube | user | play | bolt)] — click plays the video */
-  heroCards: [
-    ["3D Animation", "1Y--WhaMpi120AIVTZxQlmUy4nv9LDbqh", "cube"],
-    ["AI UGC", "1TLp7Tv184VIMdQiNRE2mdU0ap-lDAqIf", "user"],
-    ["AI VSL", "1Hpz7rIVFQtsAUYBEQw0w-gTAX6liECqR", "play"],
-    ["AI Drama", "1zNEYhKmwea54HfjOEsJhszD2gx5DEm-c", "bolt"],
-  ],
-  /* Category cards in "All Projects": Drive folder + short description */
-  categories: {
-    "AI Drama": { desc: "Story-driven AI drama creatives that hook with a scene and land on the product." },
-    "3D Animation": { desc: "Pixar-style and cinematic 3D product ads with character-driven stories." },
-    "AI UGC": { desc: "Phone-native AI creator ads: testimonials, product-in-hand demos and app walkthroughs." },
-    "VSL and Ads": { desc: "Direct-response VSLs and performance ads built around a strong hook, a clear story and a CTA." },
-    "Claymation": { desc: "Claymation-style AI product ads with a playful, tactile look." },
-    "Skeleton Ads": { desc: "AI skeleton-character ads: an instantly recognisable, scroll-stopping lead that hooks fast and carries the product story." },
-    "AI Slop": { desc: "Lo-fi, scroll-native AI ads that look deliberately raw, built to stop the thumb at the top of the funnel." },
-    "AI Song": { desc: "Music-led AI ads where characters sing the product story: catchy, replayable and built to hook." },
-    "Video Editing": { desc: "Traditional editing on real footage: gym and membership promos, podcast clips and hype edits with captions, pacing and sound design." },
-    "Podcast": { desc: "Podcast-style video with clean captions and pacing." },
-  },
-  driveFolder: "19lZ8f6jMZ8bfmp57bOQxD4uYSxesuHxp",
-
-  /* One entry per video. driveId = the ID from a Drive FILE link (drive.google.com/file/d/THIS_PART/view).
-     Thumbnails come from Drive automatically; add thumb: "images/x.jpg" to override one. */
-  projects: [
-    { title: "UltimaPeak AI Drama", category: "AI Drama", driveId: "1zNEYhKmwea54HfjOEsJhszD2gx5DEm-c",
-      desc: "Story-led AI drama for UltimaPeak: a tense, relatable scene that hooks first and lands on the product.", tags: ["AI Drama", "Story", "Hook"] },
-    { title: "UltimaPeak AI Drama: Hook 2", category: "AI Drama", driveId: "1_mZlcIEE0V-S06u7JOuVv8qd2dDTu2Q3",
-      desc: "Same UltimaPeak drama with a different opening, built for hook testing.", tags: ["AI Drama", "Hook Test"] },
-    { title: "UltimaPeak AI Drama: Hook 3", category: "AI Drama", driveId: "1LTAhGK9GLaGOyRGQcaVB-lzHgcv6mo-Y",
-      desc: "Third hook variation of the UltimaPeak drama.", tags: ["AI Drama", "Hook Test"] },
-    { title: "Harrington AI Drama", category: "AI Drama", driveId: "1lL41GDXEQ7Mxp8M_7IXbf_1Mfv49n1wm",
-      desc: "Cinematic AI drama for Harrington, opening on an emotional moment before the product story.", tags: ["AI Drama", "Cinematic", "Story"] },
-    { title: "AI Drama Ad (Khush & Ike)", category: "AI Drama", driveId: "1_Ro9ucddPTBoKzKo-b1NxTJji29jeseg",
-      desc: "Story-driven AI drama for e-commerce: a relatable scene that hooks first and lands on the product.", tags: ["AI Drama", "Story", "E-commerce"] },
-    { title: "AI Drama Ad (Khush & Ike, v2)", category: "AI Drama", driveId: "1Oqs8072kzly22F8H-PWS8NEL-6c6zjR2",
-      desc: "Second cut of the Khush & Ike AI drama, testing a new opening and pacing.", tags: ["AI Drama", "Dialogue", "Hook Test"] },
-    { title: "AI Drama Ad (Zach & Ike)", category: "AI Drama", driveId: "1S_QLL_WXfkuiSHvbybcBQ6_cgkPSrdQO",
-      desc: "Two-character AI drama for e-commerce, built around a scene-led hook that turns into the product pitch.", tags: ["AI Drama", "Dialogue", "E-commerce"] },
-    { title: "Demon Killa Demo", category: "AI Drama", driveId: "1NDt7Ua5AOgwWYYX0FIKOurWNGMR5e99j",
-      desc: "AI drama demo for e-commerce: a cinematic, story-first scene that builds tension before the product reveal.", tags: ["AI Drama", "Cinematic", "Demo"] },
-    { title: "Phantom Wedding: Open Boutonniere", category: "AI Drama", driveId: "1yXnAjeXxzbpfjddvniLjG92vH--QSHgK",
-      desc: "Cinematic AI drama set at a wedding, opening on an emotional moment before the product story.", tags: ["AI Drama", "Cinematic", "Emotional Hook"] },
-    { title: "Phantom Precision Strap: Hook 01", category: "AI Drama", driveId: "1AQwKrSEruO5W9zJ7ZkjQuJ3fyDePZ8hV",
-      desc: "Hyper-realistic AI drama for Phantom's Precision Strap, hook variation 1 of 4: a new opening on the same cinematic story, built to test which hook scales.", tags: ["AI Drama", "Hyper-Realistic", "Hook Test"] },
-    { title: "Phantom Precision Strap: Hook 02", category: "AI Drama", driveId: "1fxkj9lcnArW5wTWgdyYjW2_nqfy-YNji",
-      desc: "Hyper-realistic AI drama for Phantom's Precision Strap, hook variation 2 of 4: a new opening on the same cinematic story, built to test which hook scales.", tags: ["AI Drama", "Hyper-Realistic", "Hook Test"] },
-    { title: "UltimaPeak AI Animation", category: "3D Animation", driveId: "1Y--WhaMpi120AIVTZxQlmUy4nv9LDbqh",
-      desc: "Animated ad for UltimaPeak with character-driven storytelling built around the product.", tags: ["3D", "Animation", "Character"] },
-    { title: "UltimaPeak AI Animation: Hook 2", category: "3D Animation", driveId: "1k-WbAzDdgLNQ9skMEtcDJBF23WjH3qSw",
-      desc: "Second opening for the UltimaPeak animation, for hook testing.", tags: ["3D", "Animation", "Hook Test"] },
-    { title: "Zach & Ike Animation Ad", category: "3D Animation", driveId: "1OrmdgI3KVL-tHmUVftXFyJ6WGGpI0-CV",
-      desc: "Animated two-character ad with a story-first structure and a clean product payoff.", tags: ["3D", "Animation", "Dialogue"] },
-    { title: "Whisko Hook 01", category: "3D Animation", driveId: "1BB7agBdGNinH4nUCr9E7h86jnyF66mtW",
-      desc: "Hook variant 01 of the Whisko Pixar-style ad: same story, a different opening, with on-screen text.", tags: ["3D", "Hook Test", "Text Overlay"] },
-    { title: "Whisko Hook 02", category: "3D Animation", driveId: "1iPob2VZluRM_PfW6mHM9QrOKCSI1zEll",
-      desc: "Hook variant 02 of the Whisko Pixar-style ad: same story, a different opening, with on-screen text.", tags: ["3D", "Hook Test", "Text Overlay"] },
-    { title: "Whisko Hook 03", category: "3D Animation", driveId: "1ozdem-NADmSlhropSUiL5CnE3svVQObF",
-      desc: "Hook variant 03 of the Whisko Pixar-style ad: same story, a different opening, with on-screen text.", tags: ["3D", "Hook Test", "Text Overlay"] },
-    { title: "Whisko Hook 04", category: "3D Animation", driveId: "14inn9BUhMaHRpDZJ2rrM_jJw2aUpaQyJ",
-      desc: "Hook variant 04 of the Whisko Pixar-style ad: same story, a different opening, with on-screen text.", tags: ["3D", "Hook Test", "Text Overlay"] },
-    { title: "Whisko Hook 05", category: "3D Animation", driveId: "1D5vfI0R8V9KCsCdbF_0hSmu6xCeQ43Ij",
-      desc: "Hook variant 05 of the Whisko Pixar-style ad: same story, a different opening, with on-screen text.", tags: ["3D", "Hook Test", "Text Overlay"] },
-    { title: "Fitness Wear 3D Ad", category: "3D Animation", driveId: "1ASd9LfLS7kHV63syph6sXsjOL1_80ug3",
-      desc: "Animated ad for an activewear brand with stylised 3D visuals and energetic pacing.", tags: ["3D", "Motion", "Apparel"] },
-    { title: "Gourmet Coffee 3D Ad", category: "3D Animation", driveId: "194TwAfjPDB7TnNvcOzasJmoCt8j_O-dj",
-      desc: "Appetite-led 3D animated ad for a gourmet coffee product.", tags: ["3D", "Food & Drink"] },
-    { title: "UltimaPeak AI UGC", category: "AI UGC", driveId: "1TLp7Tv184VIMdQiNRE2mdU0ap-lDAqIf",
-      desc: "Phone-native AI creator ad for UltimaPeak with natural delivery and a direct-response script.", tags: ["AI Creator", "Direct Response"] },
-    { title: "UltimaPeak AI UGC: Hook 2", category: "AI UGC", driveId: "1O7rUXcGcfhd270VvT0I1PPNFGyg6Dn-O",
-      desc: "Second opening for the UltimaPeak AI UGC ad, for hook testing.", tags: ["AI Creator", "Hook Test"] },
-    { title: "Harrington AI UGC", category: "AI UGC", driveId: "1nnjlx-qVhQXBPeD-68AnmlpOeeHp6j60",
-      desc: "AI creator ad for Harrington with product-in-hand moments and a clear call to action.", tags: ["AI Creator", "Product Demo"] },
-    { title: "Harrington AI UGC: Version 2", category: "AI UGC", driveId: "1DWzeBnHj8irJIpHgrvxMy6nWgbOpMbCL",
-      desc: "Alternate cut of the Harrington AI UGC ad.", tags: ["AI Creator", "Variant"] },
-    { title: "Credit Repair AI UGC (v3)", category: "AI UGC", driveId: "1d45O0fydIJvvAoppgP_th6b6y8H3tnXW",
-      desc: "Third creative variant for the same offer, testing a new opening and pacing.", tags: ["AI Creator", "Hook Variant"] },
-    { title: "Credit Repair AI UGC (v2)", category: "AI UGC", driveId: "1-vjfGV-Qoqs_NhtjqtOWWntMRkwzz_29",
-      desc: "Second angle on the credit repair offer with a different hook and creator.", tags: ["AI Creator", "Hook Variant"] },
-    { title: "Credit Repair AI UGC (v1)", category: "AI UGC", driveId: "1WzJjH7il3zedw-4X2ygmA9lNMZf1B-1U",
-      desc: "AI creator testimonial-style ad for a credit repair offer, written to a direct-response script.", tags: ["AI Creator", "Testimonial", "Script"] },
-    { title: "Elvarim AI UGC", category: "AI UGC", driveId: "1eFhZGYLkvHpIMYEzsBCciWVZdxhhflTU",
-      desc: "Heart-health AI UGC ad with an expert-led explainer, built for trust and a clear call to action.", tags: ["AI Creator", "Health", "Expert"] },
-    { title: "EZWays Credit AI UGC", category: "AI UGC", driveId: "1pBT7U5FAucSGp_3rnEgt_3pDEWT0r6Zb",
-      desc: "AI UGC ad for a credit service, phone-native delivery with conversion-focused scripting.", tags: ["AI Creator", "Phone-Native"] },
-    { title: "Elbow Support AI UGC", category: "AI UGC", driveId: "1b-mmpYKukzHGkcnWiMgJ1KKpbHu-6hGp",
-      desc: "Product-in-hand AI UGC creative for an elbow support product, variant 2.", tags: ["Product Demo", "AI Creator"] },
-    { title: "EZWays Trading App AI UGC", category: "AI UGC", driveId: "1r9feHDBotneNqC-UtGSl_F9Vf_4zYBUl",
-      desc: "AI creator ad for a trading app, built around a relatable hook and app demonstration.", tags: ["AI Creator", "App Demo"] },
-    { title: "UltimaPeak VSL", category: "VSL and Ads", driveId: "1Hpz7rIVFQtsAUYBEQw0w-gTAX6liECqR",
-      desc: "Direct-response VSL for UltimaPeak: hook, problem, proof and a clear offer.", tags: ["VSL", "Direct Response", "Offer"] },
-    { title: "Aesop Skincare VSL", category: "VSL and Ads", driveId: "18I8hxfSL3UkVcVH1SdZn0sTWfx-BqiJr",
-      desc: "AI-produced video sales letter for a premium skincare brand, built around a clear hook and benefit-led story.", tags: ["Hook", "Storytelling", "CTA"] },
-    { title: "Color Swatch Product Video", category: "VSL and Ads", driveId: "1dhUjYjLur8yvTbVBHPIXNpFVUzyzN2rr",
-      desc: "Product-focused ad creative presenting colour options with clean pacing and visual consistency.", tags: ["Product", "Motion", "Color"] },
-    { title: "Lux Organic VSL", category: "VSL and Ads", driveId: "1k3UHKiUXfeBZmWD6wpElNwjgUFvpHfI-",
-      desc: "Conversion-focused VSL for an organic product line with lifestyle visuals and a clear offer.", tags: ["Hook", "B-roll", "Offer"] },
-    { title: "Scentiment Fragrance Ad", category: "VSL and Ads", driveId: "1mdVJSB-ivMqQYxWPka58UxmJzxKdRZdE",
-      desc: "UGC-style direct-response creative for a fragrance brand, scripted for paid social.", tags: ["UGC Style", "Script", "CTA"] },
-    { title: "Primal Queen Claymation Ad", category: "Claymation", driveId: "1Gn0NJCpHfd9J08_rhTKi8DCnKMgH0O17",
-      desc: "Claymation-style AI product ad for Primal Queen with a playful, tactile look.", tags: ["Claymation", "Product", "Stylised"] },
-    { title: "Naturiq NexGenPrime Claymation Ad", category: "Claymation", driveId: "12CaTQUHVS4WviJblomU1JnsI1ZJhumBJ",
-      desc: "Claymation-style AI product ad for Naturiq NexGenPrime, with a handcrafted stop-motion look built around the product.", tags: ["Claymation", "Product", "Stylised"] },
-    { title: "UltimaPeak Skeleton Ad 1", category: "Skeleton Ads", driveId: "1u-nGqpliDLFHQyc8JNKvIthVknOo96ZH",
-      desc: "AI skeleton-character ad for UltimaPeak: a bold, scroll-stopping skeleton lead that carries the hook into the product story.", tags: ["Skeleton", "Character", "Scroll-Stopper"] },
-    { title: "UltimaPeak Skeleton Ad 2", category: "Skeleton Ads", driveId: "1SPCD8C_UCCSCRgqv0rb1Aj-oJtclJDlx",
-      desc: "Second UltimaPeak skeleton ad, testing a new hook and story beat with the same skeleton lead.", tags: ["Skeleton", "Hook Test", "Character"] },
-    { title: "UltimaPeak Skeleton Ad 3", category: "Skeleton Ads", driveId: "1bv5DilBsfoirm5BDfUyCIbJJuomojw5O",
-      desc: "Third UltimaPeak skeleton ad variation, built to find the angle that scales.", tags: ["Skeleton", "Variation", "Scroll-Stopper"] },
-    { title: "AI Slop Ad 02", category: "AI Slop", driveId: "1jTiZ-yeV2y9NbUKV0G5ew8RRYQDxo7eB",
-      desc: "Lo-fi, scroll-native AI ad in the AI slop style: raw on purpose and built to stop the thumb.", tags: ["AI Slop", "Scroll-Stopper", "Top of Funnel"] },
-    { title: "AI Song Ad 01", category: "AI Song", driveId: "1kCYkY-zwS_talGXBUZ7TtWRKMROuo7u3",
-      desc: "Musical AI ad where the product story is sung, built for a catchy hook and replay value.", tags: ["AI Song", "Music", "Hook"] },
-    { title: "Elite Performance Gym", category: "Video Editing", driveId: "1Opbk_ye1NcLsZvIv6IZvMFDOdCNkr0kX",
-      desc: "Promo edit for a performance gym with punchy cuts, motion text and a high-energy pace.", tags: ["Gym", "Promo", "Motion Text"] },
-    { title: "GGRE Podcast: The Secret to Success", category: "Video Editing", driveId: "19Tlff4kwNZ5Y2ZFCPdwqAQStTR9mcoaj",
-      desc: "Podcast clip edited for social, with captions, pacing and a hook pulled from the conversation.", tags: ["Podcast", "Captions", "Short-Form"] },
-    { title: "Jazzy: Your Membership Elevated", category: "Video Editing", driveId: "19nyZ7jUu2Kg_6ysTRke-8DHrORTIzkzt",
-      desc: "Membership promo edit with clean pacing, branded text and a clear call to action.", tags: ["Membership", "Promo", "CTA"] },
-    { title: "Keep Showing Up", category: "Video Editing", driveId: "1HdDSDufL4L8NkcHFywcsEwNhQ4SjXY51",
-      desc: "Motivational edit cut to music, built around rhythm, pacing and on-screen text.", tags: ["Motivational", "Music Cut", "Pacing"] },
-    { title: "PWB: Stronger and Better (Kieran Hype)", category: "Video Editing", driveId: "1PhyDvC-W50I-M9g3wH_zyh-V1mIXQn6j",
-      desc: "Hype edit for PWB featuring Kieran, with fast cuts, sound design and bold captions.", tags: ["Hype", "Sound Design", "Captions"] },
-    { title: "The Full Vitality Membership", category: "Video Editing", driveId: "1yza64ZaxpgMM5_YseMkg813M0LQHBiuT",
-      desc: "Membership explainer edit that walks through the offer with clear structure and captions.", tags: ["Membership", "Explainer", "Captions"] },
-    { title: "AI Podcast Clip", category: "Podcast", driveId: "1OJ45aZTb8Wop8cEcNeQy4LFn7-VPbNM9",
-      desc: "AI-produced podcast-style video test with clean captions and pacing.", tags: ["Podcast", "Captions"] },
-  ],
-
-  /* "Ads With Real Results". driveId = the ad's video (leave "" for no video), image = the results screenshot. */
-  results: [
-    { title: "Matt & Bow", type: "AI Song Ad", driveId: "1lhsi_B3yJHoCMDyDz_n9qnFZuwbIsgL_", image: "images/results-1.png" },
-    { title: "Naturiq NexGenPrime", type: "Claymation Ad", driveId: "12CaTQUHVS4WviJblomU1JnsI1ZJhumBJ", image: "images/results-2.png" },
-    { title: "Whisko", type: "3D Animation (Pixar Style)", driveId: "1gCfc_hx2-e7ylDityOkTqAFuDyRRco5-", image: "images/results-4.png" },
-    // $778 card (images/results-3.png) hidden for now: add it back with a video when ready
-  ],
-
-  services: [
-    ["VSL and Performance Ads", "Direct-response videos with strong hooks, problem-solution stories, and clear calls to action."],
-    ["AI UGC Advertisements", "AI creator videos, product demos, testimonial-style formats, and lifestyle creatives."],
-    ["3D Animated Ads", "Character-driven animated stories and cinematic product presentations."],
-    ["Short-Form Video Editing", "Reels, TikTok, Shorts, and branded social creatives with captions and sound design."],
-    ["DTC and E-commerce Creatives", "Product ads for online stores, TikTok Shop, Meta Ads, landing pages, and launches."],
-    ["Ad Research and Teardowns", "Finding high-spend winning ads in your niche and breaking down why they work."],
-    ["Claude AI Workflows", "Advanced Claude prompting and custom Skills that turn repeatable creative steps into one-command workflows."],
-  ],
-  aboutChecks: ["VSL and direct-response experience", "AI-assisted video production", "DTC and e-commerce creative production", "3D and character-driven content", "Brief-to-creative client work", "Remote collaboration available", "Mobile-first video production", "Adaptable creative styles", "Claude prompting and custom Skills"],
-  skills: ["Claude Prompting", "Custom Claude Skills", "VSL Editing", "Direct-Response Editing", "AI Video Generation", "AI UGC Production", "3D Animated Ads", "Ad Teardowns", "Scriptwriting", "Hook Writing", "Short-Form Video Editing", "Caption Animation", "Sound Design", "Voiceover Direction", "Color Correction", "Storytelling", "Pacing", "Visual Consistency", "E-commerce Advertising", "Creative Direction"],
-  /* [category, [[tool name, badge letters, badge colour], ...]] — edit to match the tools you actually use */
-  tools: [
-    ["AI Agent & Automation", [["Claude", "C", "#d97757"], ["MCP Servers", "M", "#1c2033"]]],
-    ["Video Editing Software", [["Adobe Premiere Pro", "Pr", "#7b61ff"], ["CapCut", "CC", "#111111"]]],
-    ["Motion Graphics Software", [["Adobe After Effects", "Ae", "#8f7bff"]]],
-    ["AI Video Tools", [["Higgsfield", "H", "#ff6b35"], ["Google Flow", "GF", "#3b82f6"], ["Grok AI", "G", "#1c2033"]]],
-    ["Audio Editing Tools", [["ElevenLabs", "11", "#ffffff", "#111"], ["Adobe Podcast", "AP", "#9b7bff"]]],
-    ["Design Tools", [["Canva", "C", "#00c4cc"], ["Photoshop", "Ps", "#2f8cff"], ["Illustrator", "Ai", "#ff9a00"]]],
-    ["Project Management Tools", [["Trello", "T", "#0079bf"], ["ClickUp", "CU", "#7b68ee"], ["Slack", "S", "#4a154b"]]],
-  ],
-  whyChecks: ["Strong attention to visual consistency", "Content designed for mobile-first platforms", "Clear and responsive communication", "Understanding of hooks and audience retention", "Research-led concepts based on ads that already work", "Claude prompting and custom Skills", "Flexible styles for different brands", "Organized project delivery", "Focus on creativity and business objectives", "Content adapted for multiple platforms"],
-  experience: [
-    ["VSL and Direct-Response Creatives", "Building video sales letters from client briefs, structured around hook, problem, solution, proof, and call to action."],
-    ["AI Video Production", "Creating AI-generated creators, product demonstrations, lifestyle scenes, and branded video content."],
-    ["3D Animated Ads", "Producing character-driven animated stories and product ads in a stylised 3D look."],
-    ["Short-Form Content", "Editing vertical videos for TikTok, Reels, and Shorts with strong hooks, pacing, captions, and sound design."],
-    ["Claude Skills and Workflows", "Prompting Claude and building custom Skills so ad research, scripting, and shot planning run as repeatable workflows."],
-  ],
-  faq: [
-    ["What type of projects do you accept?", "VSL creatives, AI UGC, 3D animated ads, short-form content, social media advertisements, and DTC or e-commerce content."],
-    ["Can you work from just a brief?", "Yes. A brief plus any reference ads you like is enough to develop the angle, script, and shot plan."],
-    ["Can you create a video without traditional footage?", "Yes. Many projects are produced fully with AI-generated visuals, voice, and motion, with product images as the starting point."],
-    ["Do you offer revisions?", "Yes. Revisions are part of the process and the number of rounds is agreed before the project starts."],
-    ["Can you create videos for different platforms?", "Yes. Each video is paced and exported for where it will run: Meta, TikTok, YouTube, or a landing page."],
-    ["Can you create different aspect ratios?", "Yes. 9:16, 4:5, 1:1, and 16:9 versions can be delivered from the same project."],
-    ["How can I send my project files?", "Share a Google Drive, Dropbox, or Frame.io link through the contact form."],
-    ["Do you work remotely?", "Yes. All projects are handled remotely with clear updates along the way."],
-    ["Do you set up Claude prompts or Skills?", "Yes. I can build prompts and custom Skills for ad research, scripting, and creative production workflows."],
-  ],
-};
-/* ============================ END OF EDIT BLOCK ============================ */
-
-const $ = s => document.querySelector(s), el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; };
-const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-
-document.querySelectorAll("[data-f]").forEach(n => n.textContent = SITE[n.dataset.f] || "");
-document.title = `${SITE.name} | ${SITE.roleLine}`;
-$("#yr").textContent = new Date().getFullYear();
-/* hero collage */
-$("#face").src = SITE.heroImage || SITE.photo || ""; $("#face").alt = SITE.name;
-if (!SITE.heroImage && !SITE.photo) $("#face").remove();
-const thumbUrl = (id, w = 600) => `https://drive.google.com/thumbnail?id=${id}&sz=w${w}`;
-const ICONS = {
-  cube: '<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/>',
-  user: '<circle cx="12" cy="8" r="3.5"/><path d="M5 20c1-4 4-6 7-6s6 2 7 6"/>',
-  play: '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/>',
-  bolt: '<path d="M13 2L5 14h6l-1 8 8-12h-6z"/>'
-};
-SITE.heroCards.forEach(([label, id, icon], i) => {
-  const c = el("button", "fc", `<b>${esc(label)}</b><img src="${thumbUrl(id)}" alt="${esc(label)} example" onerror="this.remove()">`);
-  c.dataset.d = [18, 22, 14, 20][i] || 16; c.onclick = () => openItem({ title: label, driveId: id }); c.setAttribute("aria-label", "Play " + label + " example");
-  $("#heroCards").append(c);
-  const r = el("button", "", `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">${ICONS[icon]}</svg>${esc(label)}`);
-  r.onclick = () => openItem({ title: label, driveId: id }); $("#sellRow").append(r);
-});
-SITE.heroCards.slice(0, 3).forEach(([, id]) => $("#heroBg").append(Object.assign(el("span"), { style: `background-image:url('${thumbUrl(id, 500)}')` })));
-(() => {
-  const col = $("#collage"), fr = $("#frame"), face = $("#face");
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !matchMedia("(hover: hover)").matches) return;
-  col.addEventListener("mousemove", e => {
-    const r = col.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-    fr.style.transform = `rotateY(${x * 9}deg) rotateX(${-y * 9}deg)`;
-    fr.querySelectorAll(".fc").forEach(c => c.style.translate = `${x * c.dataset.d}px ${y * c.dataset.d}px`);
-    if (face) face.style.translate = `${-x * 8}px ${-y * 8}px`;
-  });
-  col.addEventListener("mouseleave", () => { fr.style.transform = ""; fr.querySelectorAll(".fc").forEach(c => c.style.translate = ""); if (face) face.style.translate = ""; });
-})();
-if (SITE.photo) $("#portrait").innerHTML = `<img src="${esc(SITE.photo)}" alt="${esc(SITE.name)}">`;
+{
+const DATA = {"P": [{"title": "Harrington AI Drama V232: Hook 1", "category": "AI Drama", "driveId": "1ipeAWCqb9etGhoCkEEn_DDNalw3m7CbB", "desc": "Captioned AI drama for Harrington, opening on a tense scene that turns into the product story.", "tags": ["AI Drama", "Captions", "Story"], "t": true}, {"title": "Harrington AI Drama V232: Hook 2", "category": "AI Drama", "driveId": "1E_Zu3QzWFKJFzgjlZthIeYHXQ2usje6y", "desc": "Second hook for the Harrington V232 drama, built for testing openings.", "tags": ["AI Drama", "Hook Test"], "t": true}, {"title": "UltimaPeak AI Drama", "category": "AI Drama", "driveId": "1zNEYhKmwea54HfjOEsJhszD2gx5DEm-c", "desc": "Story-led AI drama for UltimaPeak: a tense, relatable scene that hooks first and lands on the product.", "tags": ["AI Drama", "Story", "Hook"], "t": true}, {"title": "UltimaPeak AI Drama: Hook 2", "category": "AI Drama", "driveId": "1_mZlcIEE0V-S06u7JOuVv8qd2dDTu2Q3", "desc": "Same UltimaPeak drama with a different opening, built for hook testing.", "tags": ["AI Drama", "Hook Test"], "t": true}, {"title": "UltimaPeak AI Drama: Hook 3", "category": "AI Drama", "driveId": "1LTAhGK9GLaGOyRGQcaVB-lzHgcv6mo-Y", "desc": "Third hook variation of the UltimaPeak drama.", "tags": ["AI Drama", "Hook Test"], "t": true}, {"title": "Harrington AI Drama", "category": "AI Drama", "driveId": "1lL41GDXEQ7Mxp8M_7IXbf_1Mfv49n1wm", "desc": "Cinematic AI drama for Harrington, opening on an emotional moment before the product story.", "tags": ["AI Drama", "Cinematic", "Story"], "t": true}, {"title": "AI Drama Ad (Zach & Ike)", "category": "AI Drama", "driveId": "1S_QLL_WXfkuiSHvbybcBQ6_cgkPSrdQO", "desc": "Two-character AI drama for e-commerce, built around a scene-led hook that turns into the product pitch.", "tags": ["AI Drama", "Dialogue", "E-commerce"], "t": true}, {"title": "Demon Killa Demo", "category": "AI Drama", "driveId": "1NDt7Ua5AOgwWYYX0FIKOurWNGMR5e99j", "desc": "AI drama demo for e-commerce: a cinematic, story-first scene that builds tension before the product reveal.", "tags": ["AI Drama", "Cinematic", "Demo"], "t": true}, {"title": "Phantom Wedding: Open Boutonniere", "category": "AI Drama", "driveId": "1yXnAjeXxzbpfjddvniLjG92vH--QSHgK", "desc": "Cinematic AI drama set at a wedding, opening on an emotional moment before the product story.", "tags": ["AI Drama", "Cinematic", "Emotional Hook"], "t": true}, {"title": "Pills in Bag AI Drama: Hook 1", "category": "AI Drama", "driveId": "1_Ro9ucddPTBoKzKo-b1NxTJji29jeseg", "desc": "Story-led AI drama built around a found bag of pills: a mystery opening that pulls viewers into the product story.", "tags": ["AI Drama", "Mystery Hook", "Story"], "t": true}, {"title": "Pills in Bag AI Drama: Hook 2", "category": "AI Drama", "driveId": "1Oqs8072kzly22F8H-PWS8NEL-6c6zjR2", "desc": "Second opening for the Pills in Bag AI drama, built for hook testing.", "tags": ["AI Drama", "Hook Test"], "t": true}, {"title": "Phantom Precision Strap: Hook 01", "category": "AI Drama", "driveId": "1AQwKrSEruO5W9zJ7ZkjQuJ3fyDePZ8hV", "desc": "Hyper-realistic AI drama for Phantom's Precision Strap, hook variation 1 of 4: a new opening on the same cinematic story, built to test which hook scales.", "tags": ["AI Drama", "Hyper-Realistic", "Hook Test"], "t": true}, {"title": "Phantom Precision Strap: Hook 02", "category": "AI Drama", "driveId": "1fxkj9lcnArW5wTWgdyYjW2_nqfy-YNji", "desc": "Hyper-realistic AI drama for Phantom's Precision Strap, hook variation 2 of 4: a new opening on the same cinematic story, built to test which hook scales.", "tags": ["AI Drama", "Hyper-Realistic", "Hook Test"], "t": true}, {"title": "UltimaPeak AI Animation", "category": "3D Animation", "driveId": "1Y--WhaMpi120AIVTZxQlmUy4nv9LDbqh", "desc": "Animated ad for UltimaPeak with character-driven storytelling built around the product.", "tags": ["3D", "Animation", "Character"], "t": true}, {"title": "UltimaPeak AI Animation: Hook 2", "category": "3D Animation", "driveId": "1k-WbAzDdgLNQ9skMEtcDJBF23WjH3qSw", "desc": "Second opening for the UltimaPeak animation, for hook testing.", "tags": ["3D", "Animation", "Hook Test"], "t": true}, {"title": "Whisko Hook 01", "category": "3D Animation", "driveId": "1BB7agBdGNinH4nUCr9E7h86jnyF66mtW", "desc": "Hook variant 01 of the Whisko Pixar-style ad: same story, a different opening, with on-screen text.", "tags": ["3D", "Hook Test", "Text Overlay"], "t": true}, {"title": "Whisko Hook 02", "category": "3D Animation", "driveId": "1iPob2VZluRM_PfW6mHM9QrOKCSI1zEll", "desc": "Hook variant 02 of the Whisko Pixar-style ad: same story, a different opening, with on-screen text.", "tags": ["3D", "Hook Test", "Text Overlay"], "t": true}, {"title": "Whisko Hook 03", "category": "3D Animation", "driveId": "1ozdem-NADmSlhropSUiL5CnE3svVQObF", "desc": "Hook variant 03 of the Whisko Pixar-style ad: same story, a different opening, with on-screen text.", "tags": ["3D", "Hook Test", "Text Overlay"], "t": true}, {"title": "Whisko Hook 04", "category": "3D Animation", "driveId": "14inn9BUhMaHRpDZJ2rrM_jJw2aUpaQyJ", "desc": "Hook variant 04 of the Whisko Pixar-style ad: same story, a different opening, with on-screen text.", "tags": ["3D", "Hook Test", "Text Overlay"], "t": true}, {"title": "Whisko Hook 05", "category": "3D Animation", "driveId": "1D5vfI0R8V9KCsCdbF_0hSmu6xCeQ43Ij", "desc": "Hook variant 05 of the Whisko Pixar-style ad: same story, a different opening, with on-screen text.", "tags": ["3D", "Hook Test", "Text Overlay"], "t": true}, {"title": "Fitness Wear 3D Ad", "category": "3D Animation", "driveId": "1ASd9LfLS7kHV63syph6sXsjOL1_80ug3", "desc": "Animated ad for an activewear brand with stylised 3D visuals and energetic pacing.", "tags": ["3D", "Motion", "Apparel"], "t": true}, {"title": "Gourmet Coffee 3D Ad", "category": "3D Animation", "driveId": "194TwAfjPDB7TnNvcOzasJmoCt8j_O-dj", "desc": "Appetite-led 3D animated ad for a gourmet coffee product.", "tags": ["3D", "Food & Drink"], "t": true}, {"title": "Zach & Ike Animation Ad", "category": "3D Animation", "driveId": "1OrmdgI3KVL-tHmUVftXFyJ6WGGpI0-CV", "desc": "Animated two-character ad with a story-first structure and a clean product payoff.", "tags": ["3D", "Animation", "Dialogue"], "t": true}, {"title": "Harrington AI UGC V248", "category": "AI UGC", "driveId": "1utna8wMWmTY1q9Rp-lJPwsBQ5leO8Dva", "desc": "Clean-cut AI creator ad for Harrington with natural, phone-native delivery.", "tags": ["AI Creator", "Direct Response"], "t": true}, {"title": "Harrington AI UGC", "category": "AI UGC", "driveId": "1nnjlx-qVhQXBPeD-68AnmlpOeeHp6j60", "desc": "AI creator ad for Harrington with product-in-hand moments and a clear call to action.", "tags": ["AI Creator", "Product Demo"], "t": true}, {"title": "Harrington AI UGC: Version 2", "category": "AI UGC", "driveId": "1DWzeBnHj8irJIpHgrvxMy6nWgbOpMbCL", "desc": "Alternate cut of the Harrington AI UGC ad.", "tags": ["AI Creator", "Variant"], "t": true}, {"title": "UltimaPeak AI UGC: Hook 2", "category": "AI UGC", "driveId": "1O7rUXcGcfhd270VvT0I1PPNFGyg6Dn-O", "desc": "Second opening for the UltimaPeak AI UGC ad, for hook testing.", "tags": ["AI Creator", "Hook Test"], "t": true}, {"title": "UltimaPeak AI UGC", "category": "AI UGC", "driveId": "1TLp7Tv184VIMdQiNRE2mdU0ap-lDAqIf", "desc": "Phone-native AI creator ad for UltimaPeak with natural delivery and a direct-response script.", "tags": ["AI Creator", "Direct Response"], "t": true}, {"title": "Elvarim AI UGC", "category": "AI UGC", "driveId": "1eFhZGYLkvHpIMYEzsBCciWVZdxhhflTU", "desc": "Heart-health AI UGC ad with an expert-led explainer, built for trust and a clear call to action.", "tags": ["AI Creator", "Health", "Expert"], "t": true}, {"title": "Elbow Support AI UGC", "category": "AI UGC", "driveId": "1b-mmpYKukzHGkcnWiMgJ1KKpbHu-6hGp", "desc": "Product-in-hand AI UGC creative for an elbow support product, variant 2.", "tags": ["Product Demo", "AI Creator"], "t": true}, {"title": "AI UGC Ad (Video 258)", "category": "AI UGC", "driveId": "1DsHXEKrVStHMuMWQFamcXRDTMiifumv1", "desc": "Phone-native AI creator ad with a conversion-focused script.", "tags": ["AI Creator", "Direct Response"], "t": true}, {"title": "Harrington VSL V177: Hook 1", "category": "VSL and Ads", "driveId": "1Z6oA5Ps02TsjcHe_dZcXo878moMjIRXM", "desc": "Captioned direct-response VSL for Harrington: hook, problem, proof and a clear offer.", "tags": ["VSL", "Captions", "Direct Response"], "t": true}, {"title": "Harrington VSL V177: Hook 2", "category": "VSL and Ads", "driveId": "19zpA9sa1POq_bMYkN4esL4toBMA-ZPIr", "desc": "Second opening for the Harrington V177 VSL, built for hook testing.", "tags": ["VSL", "Hook Test"], "t": true}, {"title": "UltimaPeak VSL", "category": "VSL and Ads", "driveId": "1Hpz7rIVFQtsAUYBEQw0w-gTAX6liECqR", "desc": "Direct-response VSL for UltimaPeak: hook, problem, proof and a clear offer.", "tags": ["VSL", "Direct Response", "Offer"], "t": true}, {"title": "Color Swatch Product Video", "category": "VSL and Ads", "driveId": "1dhUjYjLur8yvTbVBHPIXNpFVUzyzN2rr", "desc": "Product-focused ad creative presenting colour options with clean pacing and visual consistency.", "tags": ["Product", "Motion", "Color"], "t": true}, {"title": "UltimaPeak Skeleton Ad 1", "category": "Skeleton Ads", "driveId": "1u-nGqpliDLFHQyc8JNKvIthVknOo96ZH", "desc": "AI skeleton-character ad for UltimaPeak: a bold, scroll-stopping skeleton lead that carries the hook into the product story.", "tags": ["Skeleton", "Character", "Scroll-Stopper"], "t": true}, {"title": "UltimaPeak Skeleton Ad 2", "category": "Skeleton Ads", "driveId": "1SPCD8C_UCCSCRgqv0rb1Aj-oJtclJDlx", "desc": "Second UltimaPeak skeleton ad, testing a new hook and story beat with the same skeleton lead.", "tags": ["Skeleton", "Hook Test", "Character"], "t": true}, {"title": "UltimaPeak Skeleton Ad 3", "category": "Skeleton Ads", "driveId": "1bv5DilBsfoirm5BDfUyCIbJJuomojw5O", "desc": "Third UltimaPeak skeleton ad variation, built to find the angle that scales.", "tags": ["Skeleton", "Variation", "Scroll-Stopper"], "t": true}, {"title": "Astaxanthin Skeleton Ad", "category": "Skeleton Ads", "driveId": "1kjTu1HKdXl9veEAsbSpaKhgYOzHkvHG2", "desc": "AI skeleton-character ad for an astaxanthin supplement: an instantly recognisable lead that hooks fast and carries the product story.", "tags": ["Skeleton", "Supplement", "Hook"], "t": true}, {"title": "Primal Queen Claymation Ad", "category": "Claymation", "driveId": "1Gn0NJCpHfd9J08_rhTKi8DCnKMgH0O17", "desc": "Claymation-style AI product ad for Primal Queen with a playful, tactile look.", "tags": ["Claymation", "Product", "Stylised"], "t": true}, {"title": "Naturiq NexGenPrime Claymation Ad", "category": "Claymation", "driveId": "12CaTQUHVS4WviJblomU1JnsI1ZJhumBJ", "desc": "Claymation-style AI product ad for Naturiq NexGenPrime, with a handcrafted stop-motion look built around the product.", "tags": ["Claymation", "Product", "Stylised"], "t": true}, {"title": "AI Slop Ad 02", "category": "AI Slop", "driveId": "1jTiZ-yeV2y9NbUKV0G5ew8RRYQDxo7eB", "desc": "Lo-fi, scroll-native AI ad in the AI slop style: raw on purpose and built to stop the thumb.", "tags": ["AI Slop", "Scroll-Stopper", "Top of Funnel"], "t": true}, {"title": "AI Slop Ad 03", "category": "AI Slop", "driveId": "1MNkLugWGjee_41ItrypVl5W94xfodxxL", "desc": "Lo-fi, scroll-native AI ad in the AI slop style: raw on purpose and built to stop the thumb.", "tags": ["AI Slop", "Scroll-Stopper"], "t": true}, {"title": "AI Song Ad 01", "category": "AI Song", "driveId": "1kCYkY-zwS_talGXBUZ7TtWRKMROuo7u3", "desc": "Musical AI ad where the product story is sung, built for a catchy hook and replay value.", "tags": ["AI Song", "Music", "Hook"], "t": true}, {"title": "Elite Performance Gym", "category": "Video Editing", "driveId": "1Opbk_ye1NcLsZvIv6IZvMFDOdCNkr0kX", "desc": "Promo edit for a performance gym with punchy cuts, motion text and a high-energy pace.", "tags": ["Gym", "Promo", "Motion Text"], "t": true}, {"title": "GGRE Podcast: The Secret to Success", "category": "Video Editing", "driveId": "19Tlff4kwNZ5Y2ZFCPdwqAQStTR9mcoaj", "desc": "Podcast clip edited for social, with captions, pacing and a hook pulled from the conversation.", "tags": ["Podcast", "Captions", "Short-Form"], "t": true}, {"title": "Jazzy: Your Membership Elevated", "category": "Video Editing", "driveId": "19nyZ7jUu2Kg_6ysTRke-8DHrORTIzkzt", "desc": "Membership promo edit with clean pacing, branded text and a clear call to action.", "tags": ["Membership", "Promo", "CTA"], "t": true}, {"title": "Keep Showing Up", "category": "Video Editing", "driveId": "1HdDSDufL4L8NkcHFywcsEwNhQ4SjXY51", "desc": "Motivational edit cut to music, built around rhythm, pacing and on-screen text.", "tags": ["Motivational", "Music Cut", "Pacing"], "t": true}, {"title": "PWB: Stronger and Better (Kieran Hype)", "category": "Video Editing", "driveId": "1PhyDvC-W50I-M9g3wH_zyh-V1mIXQn6j", "desc": "Hype edit for PWB featuring Kieran, with fast cuts, sound design and bold captions.", "tags": ["Hype", "Sound Design", "Captions"], "t": true}, {"title": "The Full Vitality Membership", "category": "Video Editing", "driveId": "1yza64ZaxpgMM5_YseMkg813M0LQHBiuT", "desc": "Membership explainer edit that walks through the offer with clear structure and captions.", "tags": ["Membership", "Explainer", "Captions"], "t": true}], "C": {"VSL and Ads": "Direct-response VSLs and performance ads built around a strong hook, a clear story and a CTA.", "AI UGC": "Phone-native AI creator ads: testimonials, product-in-hand demos and app walkthroughs.", "3D Animation": "Pixar-style and cinematic 3D product ads with character-driven stories.", "AI Drama": "Story-driven AI drama creatives that hook with a scene and land on the product.", "Claymation": "Claymation-style AI product ads with a playful, tactile look.", "AI Slop": "Lo-fi, scroll-native AI ads that look deliberately raw, built to stop the thumb at the top of the funnel.", "Skeleton Ads": "AI skeleton-character ads: an instantly recognisable, scroll-stopping lead that hooks fast and carries the product story.", "AI Song": "Music-led AI ads where characters sing the product story: catchy, replayable and built to hook.", "Video Editing": "Traditional editing on real footage: gym and membership promos, podcast clips and hype edits with captions, pacing and sound design."}};
+const P = DATA.P, C = DATA.C;
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const EXTRA = ["1lhsi_B3yJHoCMDyDz_n9qnFZuwbIsgL_", "1gCfc_hx2-e7ylDityOkTqAFuDyRRco5-"]; /* results-card videos not in the library */
+const has = id => EXTRA.includes(id) || P.some(p => p.driveId === id && p.t);
+const img = (id, alt = "", lazy = true) => has(id) ? `<img src="t/${esc(id)}.webp" alt="${esc(alt)}"${lazy ? ' loading="lazy"' : ''}>` : `<div class="ph"><i>fb</i></div>`;
+const view = id => "#work"; /* videos play on the page; no links out to Drive */
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const canEmbed = true;
+const withT = P.filter(p => p.t);
+const arrow = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 5l12 7-12 7z"/></svg>';
 
 /* modal */
-const modal = $("#modal"), frame = $("#mframe"), mlist = $("#mlist");
-const thumbHTML = id => { const src = thumbUrl(id, 700); return `<div class="bg" style="background-image:url('${src}')"></div><img class="v" loading="lazy" src="${src}" alt="" onerror="this.parentNode.innerHTML=''">`; };
-/* Drive's player has a minimum layout width; render it at 360×640 and scale it to the tile so the video stays centred */
-const fitPlayer = new ResizeObserver(es => es.forEach(e => e.target.style.setProperty("--s", e.contentRect.width / 360)));
-function openCategory(cat, focusId) {
-  const items = SITE.projects.filter(p => p.category === cat), meta = (SITE.categories || {})[cat] || {};
-  frame.src = "about:blank"; $("#mfwrap").hidden = true; $("#mback").hidden = true;
-  $("#mhead").hidden = false; mlist.hidden = false; mlist.innerHTML = "";
-  $("#mtitle").textContent = `${items.length} video${items.length > 1 ? "s" : ""}`;
-  $("#mcat").textContent = cat; $("#mdesc").textContent = meta.desc || "";
-  items.forEach(p => {
-    const t = el("div", "tile" + (p.driveId === focusId ? " focus" : ""),
-      `<div class="vwrap"><iframe loading="lazy" src="https://drive.google.com/file/d/${esc(p.driveId)}/preview" allow="autoplay; fullscreen" allowfullscreen title="${esc(p.title)}"></iframe><div class="shield" aria-hidden="true"></div></div>
-       <div class="t"><b>${esc(p.title)}</b></div>`);
-    t.id = "tile-" + p.driveId; mlist.append(t); fitPlayer.observe(t.querySelector(".vwrap"));
-  });
-  modal.classList.add("open"); mlist.scrollTop = 0;
-  if (focusId) requestAnimationFrame(() => document.getElementById("tile-" + focusId)?.scrollIntoView({ block: "nearest" }));
-}
-$("#mback").onclick = () => openCategory($("#mback").dataset.cat);
-function openItem(p, fromCat) {
-  mlist.hidden = true; mlist.innerHTML = ""; $("#mhead").hidden = true; $("#mfwrap").hidden = false;
-  $("#mback").hidden = !fromCat; if (fromCat) $("#mback").dataset.cat = fromCat;
-  frame.src = p.driveId ? `https://drive.google.com/file/d/${p.driveId}/preview`
-                        : `https://drive.google.com/embeddedfolderview?id=${p.folderId || SITE.driveFolder}#grid`;
-  $("#mtitle").textContent = p.title; modal.classList.add("open");
-}
-function closeModal() { modal.classList.remove("open"); frame.src = "about:blank"; mlist.innerHTML = ""; }
-$("#mclose").onclick = closeModal;
-modal.onclick = e => { if (e.target === modal) closeModal(); };
-addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+const modal = $("#modal");
+const open = html => { $("#mb").innerHTML = html; modal.classList.add("on"); };
+const close = () => { modal.classList.remove("on"); $("#mb").innerHTML = ""; };
+$("#mx").onclick = close;
+modal.onclick = e => { if (e.target === modal) close(); };
+addEventListener("keydown", e => { if (e.key === "Escape") close(); });
+document.addEventListener("click", e => {
+  const a = e.target.closest("a[data-v]");
+  if (!a || !canEmbed) return;
+  e.preventDefault();
+  open(`<div class="vid"><iframe src="https://drive.google.com/file/d/${encodeURIComponent(a.dataset.v)}/preview" allow="autoplay; fullscreen" allowfullscreen></iframe><span class="shield" aria-hidden="true"></span></div>`);
+});
 
-/* work grid + filters */
-const cats = ["All Projects", ...new Set(SITE.projects.map(p => p.category))];
-let active = cats[0];
-function drawWork() {
-  const f = $("#filters"); f.innerHTML = "";
-  cats.forEach(c => { const b = el("button", c === active ? "on" : "", esc(c)); b.onclick = () => { active = c; drawWork(); }; f.append(b); });
-  const g = $("#workGrid"); g.innerHTML = "";
-  if (active === cats[0]) {
-    cats.slice(1).forEach(cat => {
-      const items = SITE.projects.filter(p => p.category === cat), meta = (SITE.categories || {})[cat] || {};
-      const card = el("button", "card proj",
-        `<div class="thumb">${thumbHTML(items[0].driveId)}<span class="count">${items.length} video${items.length > 1 ? "s" : ""}</span></div>
-         <div class="body"><div class="cat">Category</div><h3>${esc(cat)}</h3><p>${esc(meta.desc || "")}</p>
-         <div class="tags">${items.slice(0, 3).map(p => `<span>${esc(p.title)}</span>`).join("")}${items.length > 3 ? `<span>+${items.length - 3} more</span>` : ""}</div><div class="view">View Project →</div></div>`);
-      card.onclick = () => openCategory(cat); g.append(card);
-    });
-    return;
+/* intro: film strips play behind a black sheet with "fb" cut out; scrolling zooms through the letters */
+const rows = document.querySelectorAll("#film .row");
+const sh = [...withT].sort((a, b) => a.driveId.localeCompare(b.driveId));
+const rv = [...sh].reverse();
+rows[0].innerHTML = [...sh, ...sh].map(p => img(p.driveId, "", false)).join("");
+rows[1].innerHTML = [...rv, ...rv].map(p => img(p.driveId, "", false)).join("");
+const intro = $("#intro"), cut = $("#cut"), mono = $("#mono"), shade = $("#shade"), cap = $("#cap"), tag = $("#tag"), hint = $("#hint");
+const cl = v => Math.max(0, Math.min(1, v));
+/* find the thickest part of the letters, so the zoom always passes through ink and ends in the middle of the screen */
+const org = { dx: 0, dy: 0, bx: 0, by: 0 };
+const findInk = () => {
+  const W = mono.offsetWidth, H = mono.offsetHeight, bl = $("#bl");
+  if (!W || !H) return;
+  const fs = parseFloat(getComputedStyle(mono).fontSize);
+  const k = Math.min(1, 360 / W), w = Math.ceil(W * k), h = Math.ceil(H * k);
+  const cv = document.createElement("canvas"); cv.width = w; cv.height = h;
+  const cx = cv.getContext("2d", { willReadFrequently: true });
+  cx.font = `italic 900 ${fs * k}px "Playfair Display", Georgia, serif`;
+  const tx = bl.offsetLeft * k, ty = (bl.offsetTop + bl.offsetHeight) * k;
+  cx.fillText("fb", tx, ty);
+  const a = cx.getImageData(0, 0, w, h).data, d = new Float32Array(w * h);
+  let x0 = w, x1 = 0, y0 = h, y1 = 0;
+  for (let i = 0; i < w * h; i++) { d[i] = a[i * 4 + 3] > 128 ? 1e6 : 0; if (d[i]) { const x = i % w, y = (i - x) / w; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; } }
+  if (x1 <= x0) return;
+  for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) { const i = y * w + x; if (d[i]) d[i] = Math.min(d[i], d[i - 1] + 1, d[i - w] + 1, d[i - w - 1] + 1.4, d[i - w + 1] + 1.4); }
+  for (let y = h - 2; y > 0; y--) for (let x = w - 2; x > 0; x--) { const i = y * w + x; if (d[i]) d[i] = Math.min(d[i], d[i + 1] + 1, d[i + w] + 1, d[i + w + 1] + 1.4, d[i + w - 1] + 1.4); }
+  /* zoom target: the stem of the b, a little above the middle of its bowl */
+  const bX = tx + cx.measureText("f").width, xh = cx.measureText("x").actualBoundingBoxAscent, e = fs * k;
+  let best = 0, bi = -1;
+  for (let y = Math.round(ty - xh * 0.8); y < ty - xh * 0.5; y++) for (let x = Math.round(bX - e * 0.05); x < bX + e * 0.3; x++) {
+    if (x < 1 || y < 1 || x > w - 2 || y > h - 2) continue;
+    const i = y * w + x; if (d[i] < 1e5 && d[i] > best) { best = d[i]; bi = i; }
   }
-  SITE.projects.filter(p => p.category === active).forEach(p => {
-    const src = p.thumb || (p.driveId ? `https://drive.google.com/thumbnail?id=${p.driveId}&sz=w800` : "");
-    const n = SITE.projects.filter(x => x.category === p.category).length;
-    const card = el("button", "card proj",
-      `<div class="thumb">${src ? `<div class="bg" style="background-image:url('${esc(src)}')"></div><img class="v" loading="lazy" src="${esc(src)}" alt="" onerror="this.parentNode.innerHTML=''">` : ""}</div>
-       <div class="body"><div class="cat">${esc(p.category)}</div><h3>${esc(p.title)}</h3><p>${esc(p.desc)}</p>
-       <div class="tags">${(p.tags || []).map(t => `<span>${esc(t)}</span>`).join("")}</div><div class="view">View Project →</div></div>`);
-    card.onclick = () => openCategory(p.category, p.driveId); g.append(card);
-  });
-}
-drawWork();
+  if (bi < 0) for (let i = 0; i < w * h; i++) if (d[i] < 1e5 && d[i] > best) { best = d[i]; bi = i; }
+  if (bi < 0) return;
+  const ox = (bi % w) / k, oy = Math.floor(bi / w) / k;
+  mono.style.transformOrigin = `${ox}px ${oy}px`;
+  /* centre the visible letters on the screen (the text box itself is lopsided) */
+  org.bx = W / 2 - (x0 + x1) / 2 / k; org.by = H / 2 - (y0 + y1) / 2 / k - cut.clientHeight * 0.03;
+  org.dx = cut.clientWidth / 2 - (mono.offsetLeft + ox); org.dy = cut.clientHeight / 2 - (mono.offsetTop + oy);
+  window.__ink = [mono.offsetLeft + ox + org.bx, mono.offsetTop + oy + org.by];
+};
+findInk();
+document.fonts?.load('italic 900 100px "Playfair Display"').then(findInk).catch(() => {});
+document.fonts?.ready.then(findInk);
+addEventListener("resize", findInk);
+const introTick = t => {
+  const span = intro.offsetHeight - innerHeight;
+  if (scrollY < span + innerHeight) {
+    const p = cl(scrollY / span);
+    const z = cl(p / 0.6), k = cl((p - 0.38) / 0.2);
+    const m = cl(z / 0.5), mm = m * m * (3 - 2 * m);
+    mono.style.transform = `translate(${org.bx + (org.dx - org.bx) * mm}px,${org.by + (org.dy - org.by) * mm}px) scale(${Math.pow(90, z * z * (3 - 2 * z))}) rotate(-6deg)`;
+    cut.style.opacity = 1 - k;
+    cut.style.visibility = k >= 1 ? "hidden" : "visible";
+    shade.style.opacity = 0.62 * cl((p - 0.58) / 0.22);
+    const c = cl((p - 0.66) / 0.2);
+    cap.style.opacity = c; cap.style.transform = `translateY(${(1 - c) * 40}px)`; cap.style.pointerEvents = c > 0.6 ? "auto" : "none";
+    tag.style.opacity = 1 - cl((p - 0.3) / 0.2);
+    hint.style.opacity = 1 - cl(p / 0.08);
+    const half = (rows[0].scrollWidth + 12) / 2, d = (t * 0.03 + scrollY * 0.35) % half;
+    rows[0].style.transform = `translateX(${-d}px)`;
+    rows[1].style.transform = `translateX(${d - half}px)`;
+  }
+  requestAnimationFrame(introTick);
+};
+if (!reduce) requestAnimationFrame(introTick);
 
-/* results */
-if (SITE.results.length) {
-  $("#results").hidden = false;
-  SITE.results.forEach(r => $("#resultsGrid").append(el("div", "card res",
-    `${r.driveId ? `<div class="vid"><iframe loading="lazy" src="https://drive.google.com/file/d/${esc(r.driveId)}/preview" allow="autoplay; fullscreen" allowfullscreen></iframe><div class="shield" aria-hidden="true"></div></div>` : ""}
-     <div class="meta"><div class="cat">Ad performance</div><h3>${esc(r.title)}</h3><p>${esc(r.type || "")}</p></div>
-     ${r.image ? `<img class="shot" loading="lazy" src="${esc(r.image)}" alt="${esc(r.title)} ad performance metrics">` : ""}`)));
-}
+/* name frame */
+const fids = ["1gCfc_hx2-e7ylDityOkTqAFuDyRRco5-","1lhsi_B3yJHoCMDyDz_n9qnFZuwbIsgL_","12CaTQUHVS4WviJblomU1JnsI1ZJhumBJ"];
+$("#frame").innerHTML = fids.map(id => img(id, "", false)).join("");
 
-/* lists */
-SITE.services.forEach(([t, d]) => $("#servicesGrid").append(el("div", "card", `<h3>${esc(t)}</h3><p>${esc(d)}</p><a href="#contact">Learn More →</a>`)));
-SITE.aboutChecks.forEach(t => $("#aboutChecks").append(el("li", "", esc(t))));
-SITE.whyChecks.forEach(t => $("#whyChecks").append(el("li", "", esc(t))));
-SITE.skills.forEach(t => $("#pills").append(el("span", "pill", esc(t))));
-SITE.tools.forEach(([c, list]) => $("#tools").append(el("div", "card",
-  `<small>Category</small><h4>${esc(c)}</h4><div class="chips">${list.map(([n, b, col, fg]) => `<span class="chip"><i style="background:${esc(col)};color:${esc(fg || "#fff")}">${esc(b)}</i>${esc(n)}</span>`).join("")}</div>`)));
-SITE.experience.forEach(([t, d], i) => $("#exp").append(el("div", "card", `<div class="num">0${i + 1}</div><h3>${esc(t)}</h3><p>${esc(d)}</p>`)));
-SITE.faq.forEach(([q, a], i) => { const d = el("details", "", `<summary>${esc(q)}</summary><p>${esc(a)}</p>`); if (!i) d.open = true; $("#faqList").append(d); });
-SITE.services.forEach(([t]) => $("#ptype").append(new Option(t)));
-$("#ptype").append(new Option("Other"));
-for (let i = 0; i < 46; i++) { const b = el("i"); b.style.height = 18 + Math.abs(Math.sin(i * .55)) * 55 + "%"; b.style.animationDelay = -i * .07 + "s"; $("#screen").append(b); }
+/* statement words light up as they reach the middle of the screen */
+const wp = $("#words");
+wp.innerHTML = [...wp.childNodes].map(n => {
+  const g = n.nodeName === "G", st = n.nodeName === "STRONG";
+  return n.textContent.split(/(\s+)/).map(w => w.trim() ? `<span class="wd${g ? " g" : ""}"${st ? ' style="font-weight:700"' : ""}>${esc(w)}</span>` : w).join("");
+}).join("");
+const wds = [...wp.querySelectorAll(".wd")];
+
+/* card cycles through styles */
+const cardSet = [["AI Song","1lhsi_B3yJHoCMDyDz_n9qnFZuwbIsgL_"],["Pixar 3D","1gCfc_hx2-e7ylDityOkTqAFuDyRRco5-"],["Claymation","12CaTQUHVS4WviJblomU1JnsI1ZJhumBJ"],["Skeleton","1u-nGqpliDLFHQyc8JNKvIthVknOo96ZH"],["AI UGC","1TLp7Tv184VIMdQiNRE2mdU0ap-lDAqIf"]];
+const card = $("#card");
+card.insertAdjacentHTML("afterbegin", cardSet.map(([n, id], i) => `<img src="t/${id}.webp" alt="" style="opacity:${i ? 0 : 1}" loading="lazy">`).join(""));
+const cimgs = card.querySelectorAll("img");
+let ci = 0;
+if (!reduce) setInterval(() => { cimgs[ci].style.opacity = 0; ci = (ci + 1) % cimgs.length; cimgs[ci].style.opacity = 1; $("#cardn").textContent = cardSet[ci][0]; }, 2200);
+
+/* scroll-linked motion */
+const mq = $("#mq"), frame = $("#frame");
+const tick = () => {
+  const y = scrollY, vh = innerHeight;
+  const r = mq.parentElement.getBoundingClientRect();
+  mq.style.transform = `translateX(${(r.top - vh) * 0.6}px)`;
+  frame.style.transform = `translateY(${(frame.getBoundingClientRect().top - vh / 2) * -0.12}px)`;
+  const mid = vh * 0.62;
+  for (const w of wds) w.classList.toggle("on", w.getBoundingClientRect().top < mid);
+};
+if (!reduce) { addEventListener("scroll", () => requestAnimationFrame(tick), { passive: true }); addEventListener("resize", tick); tick(); }
+else wds.forEach(w => w.classList.add("on"));
+
+/* proof */
+const R = [
+  { id: "1lhsi_B3yJHoCMDyDz_n9qnFZuwbIsgL_", label: "AI Song · Matt & Bow", name: "The heartbreak open", line: "My husband left me", why: "It opens on the worst moment of someone's life: a man walking out with a suitcase. Viewers stay to find out what happens next, and the song turns that tension into the product story.", lead: ["$5,229.91", "purchase value"], m: [["1.79", "ROAS"], ["51.62%", "Hook rate"], ["6.71%", "Link CTR"]], img: "results-1" },
+  { id: "12CaTQUHVS4WviJblomU1JnsI1ZJhumBJ", label: "Claymation · Naturiq NexGenPrime", name: "Authority meets clay", line: "Her doctor said", why: "A gloved hand on a clay belly and a doctor's verdict, half-spoken. Authority creates the question, and the claymation look stops the thumb before the viewer decides to scroll.", lead: ["$2,213.23", "purchase value"], m: [["1.8", "ROAS"], ["47.56%", "Hook rate"], ["7.34%", "Link CTR"]], img: "results-2" },
+  { id: "1gCfc_hx2-e7ylDityOkTqAFuDyRRco5-", label: "3D Pixar-style · Whisko", name: "The problem as a villain", line: "I'm ammonia.", why: "The litter-box smell becomes a smug green character that introduces itself. Every cat owner knows this enemy, so the problem is named in one line and the product gets a villain to defeat.", lead: ["46.43%", "hook rate"], m: [["$1,549.73", "Spend"], ["19.72%", "Hold rate"], ["1.78%", "Outbound CTR"]], img: "results-4" }
+];
+$("#results").innerHTML = R.map(r => `<article class="res">
+  <a class="th" href="${view(r.id)}" data-v="${esc(r.id)}" aria-label="Watch ${esc(r.name)}">${img(r.id)}<span class="pl">${arrow}</span></a>
+  <div><small>${esc(r.label)}</small><h3>${esc(r.name)}</h3><q>${esc(r.line)}</q><p class="why">${esc(r.why)}</p></div>
+  <div class="nums"><div class="kpi">${esc(r.lead[0])}</div><span>${esc(r.lead[1])}</span>
+   <div class="mets">${r.m.map(([v, l]) => `<div><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join("")}</div>
+   <button class="rcpt" type="button" data-r="${r.img}"><img src="t/${r.img}.webp" alt="" loading="lazy">See the Ads Manager receipt</button></div>
+ </article>`).join("");
+$("#results").addEventListener("click", e => { const b = e.target.closest("[data-r]"); if (b) open(`<img src="t/${b.dataset.r}.webp" alt="Meta Ads Manager results screenshot">`); });
+
+/* categories */
+const cats = Object.keys(C);
+$("#cats").innerHTML = cats.map((c, i) => {
+  const ps = P.filter(p => p.category === c);
+  const strip = [...ps.filter(p => p.t), ...ps.filter(p => p.t), ...ps.filter(p => p.t)].slice(0, 10);
+  const s = strip.length ? strip.map(p => img(p.driveId)).join("") : '<div class="ph"><i>fb</i></div>'.repeat(8);
+  return `<button class="cat" type="button" data-c="${esc(c)}"><div class="strip">${s}</div><div class="t"><h3>${esc(c)}</h3><span class="n">${String(ps.length).padStart(2, "0")}</span><p>${esc(C[c])}</p></div></button>`;
+}).join("");
+$("#cats").addEventListener("click", e => { const b = e.target.closest("[data-c]"); if (!b) return; active = b.dataset.c; expanded = false; draw(); $("#lib").scrollIntoView({ behavior: reduce ? "auto" : "smooth" }); });
+
+/* library */
+let active = "All", expanded = false;
+const LIMIT = 12;
+const tabs = ["All", ...cats];
+const draw = () => {
+  $("#tabs").innerHTML = tabs.map(c => `<button type="button" data-t="${esc(c)}" aria-pressed="${c === active}">${esc(c)}<small>${c === "All" ? P.length : P.filter(p => p.category === c).length}</small></button>`).join("");
+  const list = active === "All" ? P : P.filter(p => p.category === active);
+  const shown = expanded ? list : list.slice(0, LIMIT);
+  $("#grid").innerHTML = shown.map(p => `<a class="tile" href="${view(p.driveId)}" data-v="${esc(p.driveId)}" title="${esc(p.desc)}">${img(p.driveId, p.title)}<span class="pl">${arrow}</span><span class="c"><small>${esc(p.category)}</small><b>${esc(p.title)}</b></span></a>`).join("");
+  const m = $("#more");
+  m.hidden = expanded || list.length <= LIMIT;
+  m.textContent = `Show all ${list.length}`;
+};
+$("#tabs").addEventListener("click", e => { const b = e.target.closest("[data-t]"); if (b) { active = b.dataset.t; expanded = false; draw(); } });
+$("#more").onclick = () => { expanded = true; draw(); };
+draw();
+
+/* tools band */
+const tools = ["Claude", "Higgsfield", "ElevenLabs", "Premiere Pro", "After Effects", "CapCut", "Google Flow", "Grok", "Photoshop", "Illustrator", "Canva", "ClickUp", "Slack", "Trello", "MCP Servers", "Adobe Podcast"];
+$("#tlrow").innerHTML = [...tools, ...tools].map(t => `<span>${esc(t)}</span>`).join("");
+
+/* skills */
+const skills = ["Claude Prompting", "Custom Claude Skills", "VSL Editing", "Direct-Response Editing", "AI Video Generation", "AI UGC Production", "3D Animated Ads", "Ad Teardowns", "Scriptwriting", "Hook Writing", "Short-Form Editing", "Caption Animation", "Sound Design", "Voiceover Direction", "Color Correction", "Storytelling", "Pacing", "Creative Direction"];
+$("#chips").innerHTML = skills.map(s => `<span>${esc(s)}</span>`).join("");
+
+/* faq */
+const FAQ = [
+  ["What type of projects do you accept?", "VSL creatives, AI UGC, 3D animated ads, short-form content, social media advertisements, and DTC or e-commerce content."],
+  ["Can you work from just a brief?", "Yes. A brief plus any reference ads you like is enough to develop the angle, script, and shot plan."],
+  ["Can you create a video without traditional footage?", "Yes. Many projects are produced fully with AI-generated visuals, voice, and motion, with product images as the starting point."],
+  ["Do you offer revisions?", "Yes. Revisions are part of the process and the number of rounds is agreed before the project starts."],
+  ["Can you create videos for different platforms?", "Yes. Each video is paced and exported for where it will run: Meta, TikTok, YouTube, or a landing page."],
+  ["Can you create different aspect ratios?", "Yes. 9:16, 4:5, 1:1, and 16:9 versions can be delivered from the same project."],
+  ["How can I send my project files?", "Share a Google Drive, Dropbox, or Frame.io link through the contact form."],
+  ["Do you work remotely?", "Yes. All projects are handled remotely with clear updates along the way."],
+  ["Do you set up Claude prompts or Skills?", "Yes. I can build prompts and custom Skills for ad research, scripting, and creative production workflows."]
+];
+const half = Math.ceil(FAQ.length / 2);
+const col = a => `<div>${a.map(([q, a2]) => `<details><summary>${esc(q)}</summary><p>${esc(a2)}</p></details>`).join("")}</div>`;
+$("#qa").innerHTML = col(FAQ.slice(0, half)) + col(FAQ.slice(half));
 
 /* contact */
-const reach = $("#reach");
-if (SITE.email) { const a = el("a", "btn", "✉ " + esc(SITE.email)); a.href = "mailto:" + SITE.email; reach.append(a); }
-if (SITE.whatsapp) { const a = el("a", "btn", "WhatsApp"); a.href = "https://wa.me/" + SITE.whatsapp; a.target = "_blank"; a.rel = "noopener"; reach.append(a); }
-$("#send").textContent = SITE.whatsapp ? "Send via WhatsApp" : "Send Message";
-$("#form").onsubmit = e => {
+const styles = ["AI Drama", "Pixar-Style 3D", "Claymation", "AI UGC", "AI Song", "Skeleton Ad", "VSL", "Short-Form Edit", "Not sure yet"];
+$("#f-style").insertAdjacentHTML("beforeend", styles.map(s => `<option>${esc(s)}</option>`).join(""));
+const MAIL = "belarmachristian@gmail.com";
+$("#form").addEventListener("submit", e => {
   e.preventDefault();
-  const lines = [...new FormData(e.target)].filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`).join("\n");
-  const text = encodeURIComponent("New project enquiry\n\n" + lines);
-  if (SITE.whatsapp) window.open(`https://wa.me/${SITE.whatsapp}?text=${text}`, "_blank", "noopener");
-  else if (SITE.email) location.href = `mailto:${SITE.email}?subject=${encodeURIComponent("New project enquiry")}&body=${text}`;
-  else $("#send").textContent = "Add your email or WhatsApp in the SITE block";
-};
-
-/* nav + reveal */
-$("#burger").onclick = () => $("#links").classList.toggle("open");
-$("#links").onclick = () => $("#links").classList.remove("open");
-const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .08 });
-document.querySelectorAll(".reveal").forEach(n => io.observe(n));
+  const f = new FormData(e.target);
+  if (!f.get("name") || !f.get("email")) { $("#sent").className = "on"; $("#sent").textContent = "Please add your name and email first."; return; }
+  const body = ["name", "email", "brand", "style", "budget", "deadline", "brief"].map(k => `${k[0].toUpperCase() + k.slice(1)}: ${f.get(k) || "-"}`).join("\n");
+  const subj = `New project: ${f.get("brand") || f.get("name")}`;
+  const href = `mailto:${MAIL}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
+  const s = $("#sent"); s.className = "on";
+  s.innerHTML = `Your message is ready. If your email app doesn't open, copy it and send it to <b>${MAIL}</b>.<br><a href="${href}">Open in email</a><button type="button" id="cp">Copy message</button><a href="https://wa.me/639912243713?text=${encodeURIComponent(body)}" target="_blank" rel="noopener">Send on WhatsApp</a>`;
+  $("#cp").onclick = async () => { try { await navigator.clipboard.writeText(body); $("#cp").textContent = "Copied"; } catch { $("#cp").textContent = "Copy blocked"; } };
+});
+$("#yr").textContent = new Date().getFullYear();
+}
 </script>
 </body>
 </html>
