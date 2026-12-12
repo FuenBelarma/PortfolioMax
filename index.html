@@ -200,6 +200,7 @@ footer a:hover{color:var(--gold)}
 #modal.on{display:grid}
 #modal .body{max-width:min(1000px,100%);max-height:100%;overflow:auto}
 #modal .vid{position:relative;width:min(400px,90vw);aspect-ratio:9/16;max-height:82svh}
+img,.tile,#grid,#film,#card,#modal .vid{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none} /* no save/drag of thumbnails */
 #modal .vid .shield{position:absolute;top:0;right:0;width:72px;height:72px;z-index:2} /* blocks Drive's pop-out button */
 #modal iframe{width:100%;height:100%;border:0;border-radius:6px}
 #modal .x{position:fixed;top:14px;right:16px;width:48px;height:48px;border-radius:50%;border:1px solid #fff;background:none;color:#fff;font-size:22px;cursor:pointer}
@@ -390,7 +391,7 @@ document.addEventListener("click", e => {
   const a = e.target.closest("a[data-v]");
   if (!a || !canEmbed) return;
   e.preventDefault();
-  open(`<div class="vid"><iframe src="https://drive.google.com/file/d/${encodeURIComponent(a.dataset.v)}/preview" allow="autoplay; fullscreen" allowfullscreen></iframe><span class="shield" aria-hidden="true"></span></div>`);
+  open(`<div class="vid"><iframe src="https://drive.google.com/file/d/${encodeURIComponent(a.dataset.v)}/preview" sandbox="allow-scripts allow-same-origin allow-presentation" allow="autoplay; fullscreen" allowfullscreen referrerpolicy="no-referrer"></iframe><span class="shield" aria-hidden="true"></span></div>`);
 });
 
 /* intro: film strips play behind a black sheet with "fb" cut out; scrolling zooms through the letters */
@@ -562,6 +563,11 @@ $("#form").addEventListener("submit", e => {
 });
 $("#yr").textContent = new Date().getFullYear();
 }
+
+/* lock: no right-click "save as", no dragging images out */
+document.addEventListener("contextmenu", e => { if (e.target.closest("img, video, .tile, #grid, #film, #card, #modal")) e.preventDefault(); });
+document.addEventListener("dragstart", e => { if (e.target.closest("img, video, .tile")) e.preventDefault(); });
+document.querySelectorAll("img").forEach(i => i.setAttribute("draggable", "false"));
 </script>
 </body>
 </html>
